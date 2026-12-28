@@ -9,7 +9,8 @@ requires-python = ">=3.11"
 dependencies = ["httpx"]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+mcp = ["mcp[cli]>=2,<3"]
+dev = ["pytest", "news-collector[mcp]"]
 
 [project.scripts]
 news-collector = "news_collector.cli:main"
@@ -19,3 +20,4 @@ packages = ["src/news_collector"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
