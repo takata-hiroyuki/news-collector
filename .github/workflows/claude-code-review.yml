@@ -2,21 +2,17 @@ name: Claude Code Review
 
 on:
   pull_request:
-    types: [opened, synchronize, ready_for_review, reopened]
+    types: [opened, synchronize, ready_for_review, reopened, closed]
     # Optional: Only run on specific file changes
     # paths:
-    #   - "src/**/*.ts"
-    #   - "src/**/*.tsx"
-    #   - "src/**/*.js"
-    #   - "src/**/*.jsx"
+    #   - "src/**/*.py"
 
 jobs:
   claude-review:
-    # Optional: Filter by PR author
-    # if: |
-    #   github.event.pull_request.user.login == 'external-contributor' ||
-    #   github.event.pull_request.user.login == 'new-developer' ||
-    #   github.event.pull_request.author_association == 'FIRST_TIME_CONTRIBUTOR'
+    # PR の作成・更新時、および main へマージされた時（closed かつ merged）に実行する
+    if: >-
+      github.event.action != 'closed' ||
+      (github.event.pull_request.merged == true && github.event.pull_request.base.ref == 'main')
 
     runs-on: ubuntu-latest
     permissions:
@@ -29,17 +25,31 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          # 差分（base との比較）を取るため、履歴をすべて取得する
+          fetch-depth: 0
 
       - name: Run Claude Code Review
         id: claude-review
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'
-          plugins: 'code-review@claude-code-plugins'
-          prompt: '/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'
-          claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment"'
+          prompt: |
+            この PR（base: ${{ github.event.pull_request.base.ref }}、PR 番号: ${{ github.event.pull_request.number }}）の変更を、次の手順でレビューしてください。
+
+            1. 変更された Python ファイルの一覧を取得する:
+               git diff --name-only --diff-filter=d origin/${{ github.event.pull_request.base.ref }}...HEAD -- '*.py'
+               Python ファイル（*.py）以外は対象外です。
+            2. 一覧にあるすべての Python ファイルを Read で全文読む。差分だけでなく、ファイル全体の文脈も確認する。
+            3. 各ファイルについて、変更箇所の差分も確認する:
+               git diff origin/${{ github.event.pull_request.base.ref }}...HEAD -- <ファイルパス>
+            4. 次の観点で問題を探す:
+               - セキュリティ: 秘密情報の直書き、コマンドインジェクション、安全でない eval/exec/pickle、パスの扱い、例外情報の過剰な表示など
+               - バグ: 例外処理の誤り、境界値、None の扱い、リソースの閉じ忘れ、誤った条件分岐など
+               - CLAUDE.md の規約: リポジトリ直下の CLAUDE.md に書かれたルール（例: 例外の扱い、テストでのネットワーク接続の禁止、.env を読まないこと など）に違反していないか
+            5. 問題を見つけた箇所には、mcp__github_inline_comment__create_inline_comment で該当行にインラインコメントを付ける。コメントには、問題の内容・理由・修正案を日本語で簡潔に書く。
+            6. 問題がないファイルには、コメントを付けない。推測だけで指摘せず、コードを読んで確認できたものだけを指摘する。
+
+            レビューはすべて日本語で書いてください。
+          claude_args: '--allowedTools "Read,Glob,Grep,Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(git ls-files:*),mcp__github_inline_comment__create_inline_comment"'
           # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md
           # or https://code.claude.com/docs/en/cli-reference for available options
-
