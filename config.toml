@@ -1,0 +1,16 @@
+[database]
+path = "data/news.db"
+
+# enabled = false で無効にできる。limit は取得件数。
+
+[sources.zenn]
+topic = "claudecode"
+limit = 50
+
+[sources.qiita]
+tag = "ClaudeCode"
+limit = 50
+
+[sources.github_releases]
+repo = "anthropics/claude-code"
+limit = 50
