@@ -1,7 +1,7 @@
 import sqlite3
 
 from news_collector.models import Item
-from news_collector.storage import save_items
+from news_collector.storage import average_title_length, save_items
 
 ITEM = Item("zenn", "タイトル", "https://zenn.dev/a/articles/1", "2026-12-29T00:00:00+09:00")
 
@@ -24,3 +24,16 @@ def test_duplicate_url_is_ignored(tmp_path):
     save_items(db, [ITEM])
     assert save_items(db, [ITEM]) == 0
     assert len(rows(db)) == 1
+
+
+def test_average_title_length_empty_returns_zero(tmp_path):
+    assert average_title_length(tmp_path / "news.db") == 0.0
+
+
+def test_average_title_length(tmp_path):
+    db = tmp_path / "news.db"
+    save_items(db, [
+        Item("zenn", "ab", "https://example.com/1", None),
+        Item("zenn", "abcd", "https://example.com/2", None),
+    ])
+    assert average_title_length(db) == 3.0

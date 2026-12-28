@@ -30,3 +30,12 @@ def save_items(db_path: str | Path, items: list[Item]) -> int:
             [(i.source, i.title, i.url, i.published_at, fetched_at) for i in items],
         )
         return conn.total_changes - before
+
+
+def average_title_length(db_path: str | Path) -> float:
+    """保存済み記事のタイトル平均文字数を SQL で集計して返す。0 件なら 0.0。"""
+    Path(db_path).parent.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(db_path)) as conn, conn:
+        conn.execute(SCHEMA)
+        (avg,) = conn.execute("SELECT AVG(LENGTH(title)) FROM items").fetchone()
+    return float(avg) if avg is not None else 0.0
