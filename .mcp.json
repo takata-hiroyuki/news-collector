@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "news": {
+      "type": "stdio",
+      "command": "/Users/takadahiroyuki/udemy/CLAUDECODE_実践講座/section3-2/.venv/bin/python",
+      "args": [
+        "/Users/takadahiroyuki/udemy/CLAUDECODE_実践講座/section3-2/mcp_server/server.py"
+      ],
+      "env": {}
+    }
+  }
+}
