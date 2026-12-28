@@ -11,7 +11,7 @@ uv venv .venv && uv pip install --python .venv/bin/python -e '.[dev]'   # 初回
 .venv/bin/news-collector                                # ./config.toml を読んで収集（--config / --db で変更）
 ```
 
-lint は設定していません。
+lint は設定していません。 `main` 向けの PR では、GitHub Actions（`.github/workflows/test.yml`）が Python 3.11 と 3.12 で pytest を実行します。
 
 ## アーキテクチャ
 
@@ -28,6 +28,7 @@ Claude Code のニュースを集めて SQLite に保存する CLI（週報の�
 
 ```
 .
+├── .github/workflows/   # PR で pytest を実行
 ├── config.toml          # 取得対象・件数・有効/無効・DB の場所
 ├── pyproject.toml       # 依存と news-collector コマンドの定義
 ├── src/news_collector/  # 本体
