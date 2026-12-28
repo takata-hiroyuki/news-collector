@@ -126,3 +126,23 @@ async def test_unusable_db_is_tool_error_and_left_alone(tmp_path, monkeypatch, e
     assert "news-collector" in result.content[0].text
     assert path.exists() == empty_file
     assert not empty_file or path.stat().st_size == 0
+
+
+@pytest.mark.anyio
+async def test_get_article(db):
+    result = await call("get_article", {"id": 5})
+    assert result.structured_content == {
+        "id": 5,
+        "source": "qiita",
+        "title": "100%_自動化",
+        "url": "https://example.com/5",
+        "published_at": "2026-12-25T12:00:00+09:00",
+        "fetched_at": "2026-12-28T00:00:00+00:00",
+    }
+
+
+@pytest.mark.anyio
+async def test_get_article_unknown_id(db):
+    result = await call("get_article", {"id": 999})
+    assert result.is_error
+    assert "999" in result.content[0].text

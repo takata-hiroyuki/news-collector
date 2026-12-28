@@ -31,6 +31,11 @@ class Article:
 
 
 @dataclass
+class ArticleDetail(Article):
+    fetched_at: str
+
+
+@dataclass
 class StoredRange:
     oldest: str | None
     newest: str | None
@@ -118,6 +123,20 @@ def search_news(
         ]
         stored_range = StoredRange(*(r[0][0] if r else None for r in ends))
     return SearchResult(total, [Article(**row) for row in rows], stored_range)
+
+
+@mcp.tool()
+def get_article(id: Annotated[int, Field(description="search_news が返した記事の id")]) -> ArticleDetail:
+    """記事1件の情報を返す。本文は保存していないので、内容は url の先にある。"""
+    # SQLite の整数に収まらない id は、存在しない id として扱う
+    rows = (
+        _query("SELECT id, source, title, url, published_at, fetched_at FROM items WHERE id = ?", [id])
+        if -(2**63) <= id < 2**63
+        else []
+    )
+    if not rows:
+        raise ToolError(f"id {id} の記事はありません。search_news で id を確かめてください")
+    return ArticleDetail(**rows[0])
 
 
 if __name__ == "__main__":
