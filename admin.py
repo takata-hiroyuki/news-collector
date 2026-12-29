@@ -6,7 +6,6 @@
 """
 import argparse
 import sys
-import tkinter as tk
 from pathlib import Path
 
 from news_collector.config import ConfigError, load_config
@@ -22,8 +21,20 @@ def build_report(db_path: str, source: str | None) -> str:
     return "\n".join(lines)
 
 
+class WindowError(Exception):
+    """ウィンドウを開けない（tkinter がない、画面がないなど）。"""
+
+
 def show_window(title: str, text: str) -> None:
-    root = tk.Tk()
+    # tkinter のない Python でも import admin できるように、ここで読み込む
+    try:
+        import tkinter as tk
+    except ImportError as e:
+        raise WindowError(e) from e
+    try:
+        root = tk.Tk()
+    except tk.TclError as e:
+        raise WindowError(e) from e
     root.title(title)
     root.geometry("800x500")
     scrollbar = tk.Scrollbar(root)
@@ -55,7 +66,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"DB がありません: {db_path}", file=sys.stderr)
         return 2
 
-    show_window("news-collector 管理画面", build_report(db_path, args.source))
+    try:
+        show_window("news-collector 管理画面", build_report(db_path, args.source))
+    except WindowError as e:
+        print(f"ウィンドウを開けません: {e}", file=sys.stderr)
+        return 2
     return 0
 
 

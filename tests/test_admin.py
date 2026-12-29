@@ -1,3 +1,4 @@
+import importlib
 from unittest.mock import MagicMock, patch
 
 import admin
@@ -55,9 +56,30 @@ def test_admin_missing_db_exits_2(tmp_path, capsys):
     assert not db.exists()
 
 
+def test_admin_without_display_exits_2(tmp_path, capsys):
+    db = tmp_path / "news.db"
+    _seed(db)
+    fake_tk = MagicMock()
+    fake_tk.TclError = type("TclError", (Exception,), {})
+    fake_tk.Tk.side_effect = fake_tk.TclError("no display name")
+    with patch.dict("sys.modules", {"tkinter": fake_tk}):
+        assert admin.main(["--db", str(db)]) == 2
+    assert "ウィンドウを開けません: no display name" in capsys.readouterr().err
+
+
+def test_admin_without_tkinter_exits_2(tmp_path, capsys):
+    db = tmp_path / "news.db"
+    _seed(db)
+    # sys.modules に None を入れると import tkinter は ImportError になる
+    with patch.dict("sys.modules", {"tkinter": None}):
+        importlib.reload(admin)  # モジュールの読み込み自体は成功する
+        assert admin.main(["--db", str(db)]) == 2
+    assert "ウィンドウを開けません" in capsys.readouterr().err
+
+
 def test_show_window_uses_tkinter():
     fake_tk = MagicMock()
-    with patch("admin.tk", fake_tk):
+    with patch.dict("sys.modules", {"tkinter": fake_tk}):
         admin.show_window("題名", "本文")
     root = fake_tk.Tk.return_value
     root.title.assert_called_once_with("題名")
