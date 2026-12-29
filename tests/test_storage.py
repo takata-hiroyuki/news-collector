@@ -1,7 +1,13 @@
 import sqlite3
 
 from news_collector.models import Item
-from news_collector.storage import average_title_length, count_articles, save_items
+from news_collector.storage import (
+    average_title_length,
+    count_articles,
+    count_items,
+    list_items,
+    save_items,
+)
 
 ITEM = Item("zenn", "タイトル", "https://zenn.dev/a/articles/1", "2026-12-29T00:00:00+09:00")
 
@@ -85,3 +91,27 @@ def test_count_articles_wildcards_are_literal(tmp_path):
     _seed(db)
     assert count_articles(db, "%") == 1
     assert count_articles(db, "_") == 1
+
+
+def test_count_items_all_and_by_source(tmp_path):
+    db = tmp_path / "news.db"
+    _seed(db)
+    assert count_items(db) == 3
+    assert count_items(db, "zenn") == 2
+    assert count_items(db, "qiita") == 1
+    assert count_items(db, "nothing") == 0
+
+
+def test_list_items_limit_and_filter(tmp_path):
+    db = tmp_path / "news.db"
+    save_items(db, [Item("zenn", f"t{i}", f"https://example.com/{i}", f"2026-12-{i + 1:02d}") for i in range(15)])
+    save_items(db, [Item("qiita", "q", "https://example.com/q", None)])
+    items = list_items(db)
+    assert len(items) == 10
+    assert [i.title for i in list_items(db, "qiita")] == ["q"]
+    assert len(list_items(db, "zenn", limit=3)) == 3
+    assert list_items(db, "zenn")[0].title == "t14"  # 新しい順
+
+
+def test_list_items_empty_db(tmp_path):
+    assert list_items(tmp_path / "news.db") == []

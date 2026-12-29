@@ -58,3 +58,29 @@ def count_articles(db_path: str | Path, keyword: str) -> int:
             (f"%{escaped}%",),
         ).fetchone()
     return count
+
+
+def count_items(db_path: str | Path, source: str | None = None) -> int:
+    """保存済み記事の件数を返す。source を指定するとその出どころだけ数える。"""
+    Path(db_path).parent.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(db_path)) as conn, conn:
+        conn.execute(SCHEMA)
+        if source is None:
+            (count,) = conn.execute("SELECT COUNT(*) FROM items").fetchone()
+        else:
+            (count,) = conn.execute("SELECT COUNT(*) FROM items WHERE source = ?", (source,)).fetchone()
+    return count
+
+
+def list_items(db_path: str | Path, source: str | None = None, limit: int = 10) -> list[Item]:
+    """保存済み記事を新しい順に最大 limit 件返す。source を指定するとその出どころだけ。"""
+    Path(db_path).parent.mkdir(parents=True, exist_ok=True)
+    where, params = ("WHERE source = ? ", (source,)) if source is not None else ("", ())
+    with closing(sqlite3.connect(db_path)) as conn, conn:
+        conn.execute(SCHEMA)
+        rows = conn.execute(
+            "SELECT source, title, url, published_at FROM items "
+            f"{where}ORDER BY COALESCE(published_at, fetched_at) DESC, id DESC LIMIT ?",
+            (*params, limit),
+        ).fetchall()
+    return [Item(*row) for row in rows]
