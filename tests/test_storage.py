@@ -113,5 +113,14 @@ def test_list_items_limit_and_filter(tmp_path):
     assert list_items(db, "zenn")[0].title == "t14"  # 新しい順
 
 
+def test_list_items_mixed_timezones_sorted_by_actual_time(tmp_path):
+    db = tmp_path / "news.db"
+    save_items(db, [
+        Item("zenn", "old", "https://example.com/old", "2026-12-29T08:00:00+09:00"),  # UTC 12-28 23:00
+        Item("qiita", "new", "https://example.com/new", "2026-12-29T00:00:00Z"),
+    ])
+    assert [i.title for i in list_items(db)] == ["new", "old"]
+
+
 def test_list_items_empty_db(tmp_path):
     assert list_items(tmp_path / "news.db") == []

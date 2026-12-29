@@ -27,6 +27,13 @@ def test_admin_source_switch(tmp_path, capsys):
     assert "zenn記事" not in out
 
 
+def test_admin_missing_db_exits_2(tmp_path, capsys):
+    db = tmp_path / "typo" / "news.db"
+    assert admin.main(["--db", str(db)]) == 2
+    assert "DB がありません" in capsys.readouterr().err
+    assert not db.exists()
+
+
 def test_admin_empty_source(tmp_path, capsys):
     db = tmp_path / "news.db"
     _seed(db)

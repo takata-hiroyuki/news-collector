@@ -80,7 +80,7 @@ def list_items(db_path: str | Path, source: str | None = None, limit: int = 10) 
         conn.execute(SCHEMA)
         rows = conn.execute(
             "SELECT source, title, url, published_at FROM items "
-            f"{where}ORDER BY COALESCE(published_at, fetched_at) DESC, id DESC LIMIT ?",
+            f"{where}ORDER BY datetime(COALESCE(published_at, fetched_at)) DESC, id DESC LIMIT ?",
             (*params, limit),
         ).fetchall()
     return [Item(*row) for row in rows]

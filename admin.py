@@ -6,6 +6,7 @@
 """
 import argparse
 import sys
+from pathlib import Path
 
 from news_collector.config import ConfigError, load_config
 from news_collector.storage import count_items, list_items
@@ -27,6 +28,10 @@ def main(argv: list[str] | None = None) -> int:
         except ConfigError as e:
             print(f"設定エラー: {e}", file=sys.stderr)
             return 2
+
+    if not Path(db_path).is_file():
+        print(f"DB がありません: {db_path}", file=sys.stderr)
+        return 2
 
     print(f"{args.source or '全て'}: {count_items(db_path, args.source)} 件")
     for item in list_items(db_path, args.source, LIMIT):
