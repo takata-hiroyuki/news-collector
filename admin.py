@@ -3,6 +3,9 @@
 使い方:
     python admin.py                  # すべての出どころ
     python admin.py --source zenn    # 出どころを切り替える
+
+ウィンドウの表示には、tkinter が使える Python と画面（ディスプレイ）が必要。
+どちらかがない場合は、標準エラーにメッセージを出して終了コード 2 で終了する。
 """
 import argparse
 import sys
