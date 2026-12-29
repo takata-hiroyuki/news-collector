@@ -1,4 +1,4 @@
-"""保存済み記事の件数と一覧（10 件）を表示する管理用スクリプト。
+"""保存済み記事の件数と一覧（10 件）を Tkinter のウィンドウに表示する管理用スクリプト。
 
 使い方:
     python admin.py                  # すべての出どころ
@@ -6,12 +6,34 @@
 """
 import argparse
 import sys
+import tkinter as tk
 from pathlib import Path
 
 from news_collector.config import ConfigError, load_config
 from news_collector.storage import count_items, list_items
 
 LIMIT = 10
+
+
+def build_report(db_path: str, source: str | None) -> str:
+    lines = [f"{source or '全て'}: {count_items(db_path, source)} 件"]
+    for item in list_items(db_path, source, LIMIT):
+        lines.append(f"- [{item.source}] {item.title} ({item.published_at or '日付なし'})\n  {item.url}")
+    return "\n".join(lines)
+
+
+def show_window(title: str, text: str) -> None:
+    root = tk.Tk()
+    root.title(title)
+    root.geometry("800x500")
+    scrollbar = tk.Scrollbar(root)
+    scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+    box = tk.Text(root, wrap=tk.WORD, yscrollcommand=scrollbar.set)
+    box.insert("1.0", text)
+    box.config(state=tk.DISABLED)
+    box.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+    scrollbar.config(command=box.yview)
+    root.mainloop()
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -33,9 +55,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"DB がありません: {db_path}", file=sys.stderr)
         return 2
 
-    print(f"{args.source or '全て'}: {count_items(db_path, args.source)} 件")
-    for item in list_items(db_path, args.source, LIMIT):
-        print(f"- [{item.source}] {item.title} ({item.published_at or '日付なし'})\n  {item.url}")
+    show_window("news-collector 管理画面", build_report(db_path, args.source))
     return 0
 
 
