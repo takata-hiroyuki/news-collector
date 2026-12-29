@@ -1,8 +1,11 @@
-"""保存済み記事の件数と一覧（10 件）を表示する管理用スクリプト。
+"""保存済み記事の件数と一覧（10 件）を Tkinter のウィンドウに表示する管理用スクリプト。
 
 使い方:
     python admin.py                  # すべての出どころ
     python admin.py --source zenn    # 出どころを切り替える
+
+ウィンドウの表示には、tkinter が使える Python と画面（ディスプレイ）が必要。
+どちらかがない場合は、標準エラーにメッセージを出して終了コード 2 で終了する。
 """
 import argparse
 import sys
@@ -12,6 +15,39 @@ from news_collector.config import ConfigError, load_config
 from news_collector.storage import count_items, list_items
 
 LIMIT = 10
+
+
+def build_report(db_path: str, source: str | None) -> str:
+    lines = [f"{source or '全て'}: {count_items(db_path, source)} 件"]
+    for item in list_items(db_path, source, LIMIT):
+        lines.append(f"- [{item.source}] {item.title} ({item.published_at or '日付なし'})\n  {item.url}")
+    return "\n".join(lines)
+
+
+class WindowError(Exception):
+    """ウィンドウを開けない（tkinter がない、画面がないなど）。"""
+
+
+def show_window(title: str, text: str) -> None:
+    # tkinter のない Python でも import admin できるように、ここで読み込む
+    try:
+        import tkinter as tk
+    except ImportError as e:
+        raise WindowError(e) from e
+    try:
+        root = tk.Tk()
+    except tk.TclError as e:
+        raise WindowError(e) from e
+    root.title(title)
+    root.geometry("800x500")
+    scrollbar = tk.Scrollbar(root)
+    scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+    box = tk.Text(root, wrap=tk.WORD, yscrollcommand=scrollbar.set)
+    box.insert("1.0", text)
+    box.config(state=tk.DISABLED)
+    box.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+    scrollbar.config(command=box.yview)
+    root.mainloop()
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -33,9 +69,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"DB がありません: {db_path}", file=sys.stderr)
         return 2
 
-    print(f"{args.source or '全て'}: {count_items(db_path, args.source)} 件")
-    for item in list_items(db_path, args.source, LIMIT):
-        print(f"- [{item.source}] {item.title} ({item.published_at or '日付なし'})\n  {item.url}")
+    try:
+        show_window("news-collector 管理画面", build_report(db_path, args.source))
+    except WindowError as e:
+        print(f"ウィンドウを開けません: {e}", file=sys.stderr)
+        return 2
     return 0
 
 
