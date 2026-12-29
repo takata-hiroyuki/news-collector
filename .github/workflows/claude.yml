@@ -57,5 +57,6 @@ jobs:
           # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md
           # or https://code.claude.com/docs/en/cli-reference for available options
           claude_args: |
+            --model claude-sonnet-5-6
             --append-system-prompt "機能や関数を追加する依頼では、実装を始める前に必ず add-feature スキルを呼び出し、その手順に従ってください。"
             --allowedTools "Skill,Bash(.venv/bin/pytest:*)"
