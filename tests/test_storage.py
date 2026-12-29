@@ -1,7 +1,7 @@
 import sqlite3
 
 from news_collector.models import Item
-from news_collector.storage import average_title_length, save_items
+from news_collector.storage import average_title_length, count_articles, save_items
 
 ITEM = Item("zenn", "タイトル", "https://zenn.dev/a/articles/1", "2026-12-29T00:00:00+09:00")
 
@@ -37,3 +37,51 @@ def test_average_title_length(tmp_path):
         Item("zenn", "abcd", "https://example.com/2", None),
     ])
     assert average_title_length(db) == 3.0
+
+
+def _seed(db):
+    save_items(db, [
+        Item("zenn", "Claude Code 入門", "https://example.com/1", None),
+        Item("qiita", "claude code の hooks", "https://example.com/2", None),
+        Item("zenn", "Python 100%活用_術", "https://example.com/3", None),
+    ])
+
+
+def test_count_articles_matches_keyword_case_insensitive(tmp_path):
+    db = tmp_path / "news.db"
+    _seed(db)
+    assert count_articles(db, "Claude Code") == 2
+    assert count_articles(db, "入門") == 1
+
+
+def test_count_articles_non_ascii_case_is_sensitive(tmp_path):
+    db = tmp_path / "news.db"
+    save_items(db, [
+        Item("zenn", "Ｃｌａｕｄｅ Code", "https://example.com/1", None),
+        Item("zenn", "Éclair", "https://example.com/2", None),
+    ])
+    assert count_articles(db, "ｃｌａｕｄｅ") == 0
+    assert count_articles(db, "Ｃｌａｕｄｅ") == 1
+    assert count_articles(db, "éclair") == 0
+    assert count_articles(db, "Éclair") == 1
+    assert count_articles(db, "code") == 1
+
+
+def test_count_articles_no_match_or_empty_db(tmp_path):
+    db = tmp_path / "news.db"
+    assert count_articles(db, "x") == 0
+    _seed(db)
+    assert count_articles(db, "存在しない") == 0
+
+
+def test_count_articles_empty_keyword_returns_zero(tmp_path):
+    db = tmp_path / "news.db"
+    _seed(db)
+    assert count_articles(db, "") == 0
+
+
+def test_count_articles_wildcards_are_literal(tmp_path):
+    db = tmp_path / "news.db"
+    _seed(db)
+    assert count_articles(db, "%") == 1
+    assert count_articles(db, "_") == 1
