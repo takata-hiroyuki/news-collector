@@ -54,6 +54,19 @@ def test_count_articles_matches_keyword_case_insensitive(tmp_path):
     assert count_articles(db, "入門") == 1
 
 
+def test_count_articles_non_ascii_case_is_sensitive(tmp_path):
+    db = tmp_path / "news.db"
+    save_items(db, [
+        Item("zenn", "Ｃｌａｕｄｅ Code", "https://example.com/1", None),
+        Item("zenn", "Éclair", "https://example.com/2", None),
+    ])
+    assert count_articles(db, "ｃｌａｕｄｅ") == 0
+    assert count_articles(db, "Ｃｌａｕｄｅ") == 1
+    assert count_articles(db, "éclair") == 0
+    assert count_articles(db, "Éclair") == 1
+    assert count_articles(db, "code") == 1
+
+
 def test_count_articles_no_match_or_empty_db(tmp_path):
     db = tmp_path / "news.db"
     assert count_articles(db, "x") == 0
