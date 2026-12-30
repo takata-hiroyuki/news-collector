@@ -45,65 +45,69 @@
   <section class="points">
     <h2>今週の要点</h2>
     <ul>
-      <li>テストや採点が通っても漏れや不具合が残る例があり、実物との照合が勧められている</li>
-      <li>指示・スキル・hook は、置いただけでは届かない場合があり、実際の動きを測る記事が目立つ</li>
-      <li>並列化や定期実行では、処理の重なり、トークン消費、エラーの出ない停止が課題に挙がっている</li>
+      <li>止め方と確かめ方の話題が目立ちました。正規表現の hook の抜け道や、hook が欠けると素通りする例が報告されています。</li>
+      <li>並行実行や定期実行では、テストの衝突や「成功」に見える失敗など、気づきにくい停止が取り上げられています。</li>
+      <li>AI の完了報告やレビューについて、実物との照合や、渡す情報の範囲の大切さを述べる記事がありました。</li>
     </ul>
   </section>
 
   <nav aria-label="テーマ">
-    <a href="#theme-1">作ってみた（アプリ・ゲーム・制作）（40）</a>
-    <a href="#theme-2">Claude Code の使い方・設定・機能（39）</a>
-    <a href="#theme-3">複数エージェント・自律運転・定期実行（32）</a>
-    <a href="#theme-4">検証・レビュー・品質（22）</a>
-    <a href="#theme-5">モデル・料金・製品動向（17）</a>
-    <a href="#theme-6">ハーネス・権限・安全（16）</a>
-    <a href="#theme-7">仕事の進め方・組織・振り返り（16）</a>
-    <a href="#theme-8">その他（14）</a>
+    <a href="#theme-1">作ってみた・制作事例（48）</a>
+    <a href="#theme-2">並行作業・自律運転・遠隔操作（31）</a>
+    <a href="#theme-3">レビュー・検証・完了の確認（20）</a>
+    <a href="#theme-4">CLAUDE.md・スキル・コンテキスト管理（18）</a>
+    <a href="#theme-5">ハーネス・ガードレール・権限（17）</a>
+    <a href="#theme-6">モデル・ツール比較と料金（15）</a>
+    <a href="#theme-7">業務活用と外部サービス連携（14）</a>
+    <a href="#theme-8">振り返り・働き方・学び（12）</a>
+    <a href="#theme-9">その他（21）</a>
   </nav>
 
   <section id="theme-1">
-    <h2>作ってみた（アプリ・ゲーム・制作） <span class="count">40 件</span></h2>
-    <p>ゲーム、地図、動画、アプリ、電子工作などを AI と作った記録です。読んだ3件には、テスト通過後の不具合や性能目標の未達など、作った後に見つかった課題も書かれています。</p>
+    <h2>作ってみた・制作事例 <span class="count">48 件</span></h2>
+    <p>アプリ、ゲーム、電子工作、動画などを AI と作った記録が集まりました。読んだ3件では、業務データの取り込みと API、基板どうしの接続、アニメ制作が扱われ、作ったものを実物や別の目で確かめる話が出てきます。</p>
     <h3>代表記事</h3>
     <article>
-      <h4><a href="https://qiita.com/sud/items/e287c57c8e7816a10561" rel="noopener noreferrer">Claude Code で電子機器を作る（12）開発ボード 2 枚を線でつなぐ：テストが全部通っていたのに、不具合が 3 つ</a></h4>
-      <p>Claude Code で作った FPGA とマイコンのファームを、開発ボード2枚を線でつないで動かした記録です。テストは全部通っていたのに、20MHz での SPI の読み違い、位相差のずれ、通知の欠落という3つの不具合が見つかったと述べています。部品ごとのテストでは部品の間の抜けは見つからないと振り返っています。</p>
+      <h4><a href="https://qiita.com/TomoOkuyama/items/ed27f6241850177e0f72" rel="noopener noreferrer">【Claude Code × MCP】日本語で 2 回頼んだら、CSV 取り込みと権限付き API が 12 分半・4.6 ドルでできた</a></h4>
+      <p>筆者は InterSystems IRIS の無料版で、MCP サーバー経由の Claude Code に日本語で2回依頼し、受注 CSV の取り込みと在庫 DB と突き合わせる REST API、ロールによるアクセス制御を作らせた。所要は約12分半、API 換算の利用料は約4.6ドルだったと述べている。AI は「取得失敗を0件として返す」自分のバグを見つけて直し、削除操作はガードレールで止められたという。筆者は、実物の DB を見せながら作らせることと、任せる範囲を仕組みで決めることを重視している。</p>
     </article>
     <article>
-      <h4><a href="https://zenn.dev/vptensor35/articles/dc1f29b8a824bf" rel="noopener noreferrer">高1がClaude Codeと、ローカルLLMの「順番待ち」ソフトを作って公開した</a></h4>
-      <p>高校1年の筆者が Claude Code を使い、ローカル LLM 向けの順番待ちソフトを約29時間で作った記録です。要約24件の処理中に短いチャットを送る比較で、最初の1文字まで約1.1秒になったと報告しています。一括処理は15〜19%遅くなり、目標に届かなかったと述べています。</p>
+      <h4><a href="https://qiita.com/sud/items/e287c57c8e7816a10561" rel="noopener noreferrer">Claude Code で電子機器を作る（12）開発ボード 2 枚を線でつなぐ：テストが全部通っていたのに、不具合が 3 つ</a></h4>
+      <p>筆者は、テストが全部通っていた設計を、ESP32 と FPGA の開発ボードを実際に線でつないで確かめ、不具合が3つ見つかったと述べている。SPI は 20MHz のときだけ読み違え、ESP-IDF の input_delay_ns を 38ns にして解消した。位相差が設定どおりにならない原因はファームが FPGA の SYNC ビットを使っていなかったことで、HTTP 通知の取りこぼしは QEMU でも再現したという。</p>
     </article>
     <article>
       <h4><a href="https://zenn.dev/chouakira/articles/ai-anime-too-many-telop-cards" rel="noopener noreferrer">AIで自作アニメを作ったら、4分のうち92秒が説明の字幕になっていた</a></h4>
-      <p>AI で作った自作アニメの冒頭4分のうち92秒が、説明用の字幕になっていたという記事です。脚本を縮めるときに人物の動機を描く場面を削ったのが原因で、説明は動作とセリフで見せるべきだと述べています。AI での確認は1つの AI で各1回だけだと断っています。</p>
+      <p>筆者は AI 動画生成と Claude Code でアニメを作り、説明の字幕カードを足し続けた結果、冒頭4分7秒のうち92秒が字幕になったと述べている。別の AI に見せると、字幕を外した版では引っかかる箇所が5か所出た（字幕ありでは0）。原因は約13分の場面を4分に縮め、人物の描写を字幕で補ったことだと分析し、今後は字幕なしで話が通じるかを先に確かめるという。</p>
     </article>
     <details>
-      <summary>記事一覧（40 件）</summary>
+      <summary>記事一覧（48 件）</summary>
       <ul>
         <li><a href="https://qiita.com/poruruba/items/34ba8dc27a8dc79b8d35" rel="noopener noreferrer">今度は実在の日本の都市を電車で走れるブラウザゲームをClaude Codeと会話しながら改造した</a><span class="meta">qiita · 2026-12-30</span></li>
         <li><a href="https://zenn.dev/nabeyasu/articles/voice-comment-review-tool" rel="noopener noreferrer">直したい場所に、声でコメントする。AI とのレビューツールを作った</a><span class="meta">zenn · 2026-12-30</span></li>
         <li><a href="https://zenn.dev/vptensor35/articles/dc1f29b8a824bf" rel="noopener noreferrer">高1がClaude Codeと、ローカルLLMの「順番待ち」ソフトを作って公開した</a><span class="meta">zenn · 2026-12-30</span></li>
         <li><a href="https://zenn.dev/daisuke7/articles/d57c57c976183f" rel="noopener noreferrer">コードを読まずに作った Flutter アプリを iPhone Duo / Android foldable に対応させた</a><span class="meta">zenn · 2026-12-30</span></li>
-        <li><a href="https://zenn.dev/ai_hacchu/articles/map-overlay-country-size-rotate-on-sphere" rel="noopener noreferrer">国の大きさ比較の地図、経度だけずらすと日本に重ならなかった</a><span class="meta">zenn · 2026-12-30</span></li>
         <li><a href="https://qiita.com/hakarugamo/items/19681a664f7b9af55c6c" rel="noopener noreferrer">画像認識をGemini APIからブラウザ内の0.7MB CNNに切り替えた。選ぶ基準と、合成データでの学習</a><span class="meta">qiita · 2026-12-29</span></li>
         <li><a href="https://qiita.com/sud/items/4b08aff882533b120352" rel="noopener noreferrer">Claude Code で電子機器を作る（11）発注の前の総チェックを繰り返す：分け方を変えると、別の問題が出る</a><span class="meta">qiita · 2026-12-29</span></li>
         <li><a href="https://qiita.com/hrjp/items/2819993131bff9eebb7e" rel="noopener noreferrer">星新一のショートショートをゲームにしてApp Storeで公開してみた</a><span class="meta">qiita · 2026-12-29</span></li>
+        <li><a href="https://qiita.com/TomoOkuyama/items/ed27f6241850177e0f72" rel="noopener noreferrer">【Claude Code × MCP】日本語で 2 回頼んだら、CSV 取り込みと権限付き API が 12 分半・4.6 ドルでできた</a><span class="meta">qiita · 2026-12-29</span></li>
+        <li><a href="https://qiita.com/shun_ishiuda/items/a64510f1dbc7be73a68b" rel="noopener noreferrer">MuseにClaudeを使わせてみた ― AI同士の役割分担で業務アプリをAI駆動開発した記録</a><span class="meta">qiita · 2026-12-29</span></li>
         <li><a href="https://qiita.com/NSamurai/items/ef61f18868d5eccff1a0" rel="noopener noreferrer">GitHubの1年分の草を、夜の団地の窓の灯りにするActionを作った</a><span class="meta">qiita · 2026-12-29</span></li>
         <li><a href="https://qiita.com/sud/items/e287c57c8e7816a10561" rel="noopener noreferrer">Claude Code で電子機器を作る（12）開発ボード 2 枚を線でつなぐ：テストが全部通っていたのに、不具合が 3 つ</a><span class="meta">qiita · 2026-12-29</span></li>
-        <li><a href="https://qiita.com/arairuca/items/ef7974c2f4c88ced8217" rel="noopener noreferrer">電線のたるみの公式と厳密解（カテナリー曲線）の誤差について</a><span class="meta">qiita · 2026-12-29</span></li>
+        <li><a href="https://qiita.com/yasuharusmooth/items/17e72763127cc287f515" rel="noopener noreferrer">自律学習するAIパートナー「アティ」を作る #3 ― なぜローカルLLMからClaude Codeへ切り替えたのか</a><span class="meta">qiita · 2026-12-29</span></li>
         <li><a href="https://qiita.com/tobisako/items/404238161820b8a78d37" rel="noopener noreferrer">スタックちゃんの顔を28fpsから62fpsに！ マイコンの画面をぬるぬる動かす5つの方法【Rust】</a><span class="meta">qiita · 2026-12-29</span></li>
         <li><a href="https://qiita.com/taka96k/items/5eba57c4cb9be2025478" rel="noopener noreferrer">ゲームを作ったけどリリース後にダウンロードされなかった話</a><span class="meta">qiita · 2026-12-29</span></li>
         <li><a href="https://qiita.com/shu15511551/items/c0fc64fe3cc4d9ee507c" rel="noopener noreferrer">長年使った Excel の「ファイル一覧」が、開かずに中身まで読める道具になった話 ── VBAターボエンジンを載せた</a><span class="meta">qiita · 2026-12-29</span></li>
         <li><a href="https://zenn.dev/ryutagoto/articles/ai-ui-mock-harness-model-differences" rel="noopener noreferrer">AIにUIのモックを作らせて、モデルの差を手順書で縮めようとした話（後編）</a><span class="meta">zenn · 2026-12-29</span></li>
         <li><a href="https://zenn.dev/cvl/articles/garmin-watchface-nekosanpo" rel="noopener noreferrer">Claude Code で Garmin のウォッチフェイスを自作する</a><span class="meta">zenn · 2026-12-29</span></li>
+        <li><a href="https://zenn.dev/takagi_tech/articles/dev-claude-code-mod-mascot" rel="noopener noreferrer">Claude Codeの「mod」で、セッション画面に自作マスコットを表示させてテンションを上げよう</a><span class="meta">zenn · 2026-12-29</span></li>
         <li><a href="https://zenn.dev/suekichi_system/articles/claude-code-remotion-video-voicevox" rel="noopener noreferrer">Claude Code × Remotion で動画を作る：公式スキル導入から書き出しまで実測</a><span class="meta">zenn · 2026-12-29</span></li>
         <li><a href="https://zenn.dev/kzchd/articles/ai-wire-hand" rel="noopener noreferrer">AstraとFableにヒューマノイドの手の設計とレビューを分担してもらった</a><span class="meta">zenn · 2026-12-29</span></li>
         <li><a href="https://zenn.dev/kina006097/articles/claude-code-synthesize-bgm-nodejs" rel="noopener noreferrer">Claude Code に「音楽作れたらいいんだけど」と言ったら、Node.js で作曲してくれた</a><span class="meta">zenn · 2026-12-29</span></li>
         <li><a href="https://zenn.dev/710/articles/68f76706db5842" rel="noopener noreferrer">YouCam APIとClaude Codeで、髪型シミュレーションアプリを作った</a><span class="meta">zenn · 2026-12-29</span></li>
         <li><a href="https://qiita.com/NSamurai/items/90c4ff809f3eb4b7f552" rel="noopener noreferrer">箱だけで作ったthree.jsの夜の路地を、写真に近づけるために変えた6つのこと</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://qiita.com/Go1c/items/ca5e1c4ef789344e2eef" rel="noopener noreferrer">世界20ゲームプラットフォーム審査・税務・55件リジェクト実測を4言語公開Wiki＋MITスキル化</a><span class="meta">qiita · 2026-12-28</span></li>
         <li><a href="https://qiita.com/yamamorisoba/items/80dc406c68283a6e501c" rel="noopener noreferrer">Claude CodedeRobloxゲームを家族開発する</a><span class="meta">qiita · 2026-12-28</span></li>
+        <li><a href="https://qiita.com/TakuyaMiyashita/items/6db498d6ac20fd5e2d22" rel="noopener noreferrer">【ハーネスエンジニアリング】Claude Codeにルールを守らせながらHR SaaSを作ってみた</a><span class="meta">qiita · 2026-12-28</span></li>
+        <li><a href="https://qiita.com/ryo_naka/items/13b6eca776df6832f974" rel="noopener noreferrer">MuseにGISを渡してみた</a><span class="meta">qiita · 2026-12-28</span></li>
         <li><a href="https://qiita.com/NSamurai/items/2edffbbd6f65823f2247" rel="noopener noreferrer">three.jsで「謹賀新年」を羊毛フェルトにしたら、画数の多い字の線がくっついた</a><span class="meta">qiita · 2026-12-28</span></li>
         <li><a href="https://qiita.com/cyb-tech/items/a229397739cf3b87d16f" rel="noopener noreferrer">【テストプレーしよう】自作ゲームを試遊してもらったら、頑張って作った必殺技に気づいてもらえなかった【Claude Code】</a><span class="meta">qiita · 2026-12-28</span></li>
         <li><a href="https://qiita.com/shu15511551/items/6eeca3ce30227482f9e7" rel="noopener noreferrer">ずっと作りたかった秋田県の色ぬり地図が、5分でできた話 ── Excelの中で動くVBAターボエンジン</a><span class="meta">qiita · 2026-12-28</span></li>
@@ -111,166 +115,108 @@
         <li><a href="https://zenn.dev/cadok/articles/zenn_deterministic_cad_mcp" rel="noopener noreferrer">Rust製2D CADに97ツールのMCPサーバーを自作して気づいた設計の勘所と試行錯誤</a><span class="meta">zenn · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/chouakira/articles/ai-anime-too-many-telop-cards" rel="noopener noreferrer">AIで自作アニメを作ったら、4分のうち92秒が説明の字幕になっていた</a><span class="meta">zenn · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/arnaudderosin/articles/440c5d94bb7b39" rel="noopener noreferrer">コピーできる英語も、できない英語も、その場で日本語に。Claude Codeで作ったMacの翻訳アプリ</a><span class="meta">zenn · 2026-12-28</span></li>
+        <li><a href="https://zenn.dev/kanae_chaika/articles/takt-dashboard-v0-4-1" rel="noopener noreferrer">TAKTダッシュボードの「タスクの一覧」を作り直しました（v0.4.1）</a><span class="meta">zenn · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/terass_dev/articles/6ffaed2580a749" rel="noopener noreferrer">Claude codeの3d buildsを使ってモデルハウスを作ってみた</a><span class="meta">zenn · 2026-12-28</span></li>
+        <li><a href="https://zenn.dev/specpedia/articles/d55d49a3c22175" rel="noopener noreferrer">比較サイトの開発も運営もClaude Codeに任せて2週間。構成と始め方</a><span class="meta">zenn · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/dosquats/articles/voicevox-nemo-narration-node" rel="noopener noreferrer">VOICEVOX Nemo を Node.js から呼んで、動画の秒数にぴったり合うナレーションを作る</a><span class="meta">zenn · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/kisaburo_y/articles/life-recorder-metro-map" rel="noopener noreferrer">移動の記録を「地下鉄路線図」にする ―― Gradle なし、45 KB の Android アプリ</a><span class="meta">zenn · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/teshimafu/articles/536900f86e3975" rel="noopener noreferrer">個人開発の筋トレアプリの構成と、AIに任せるための工夫</a><span class="meta">zenn · 2026-12-28</span></li>
+        <li><a href="https://zenn.dev/t_miyashita/articles/1ae9755a6310d4" rel="noopener noreferrer">【ハーネスエンジニアリング】Claude Codeにルールを守らせながらHR SaaSを作ってみた</a><span class="meta">zenn · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/ryonakamae/articles/muse-gis-mcp" rel="noopener noreferrer">MuseにGISも渡してみた</a><span class="meta">zenn · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/kazukinagata/articles/iphone-app-without-mac" rel="noopener noreferrer">iPhoneアプリ開発も、全部スマホでやりたい</a><span class="meta">zenn · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/kazu_developer/articles/qiita-d0189f8f902c5adb" rel="noopener noreferrer">3ヶ月でFlutterアプリをリリースした話📱</a><span class="meta">zenn · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/poruruba/articles/ecc76cdd44a082" rel="noopener noreferrer">実在の日本の町を車で走れるブラウザゲームをClaude Codeと会話しながら改造した</a><span class="meta">zenn · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/trainwindow/articles/6629136fe7024f" rel="noopener noreferrer">日本語の指示書だけで、予定を組んでDiscordに知らせるAI秘書を作った</a><span class="meta">zenn · 2026-12-28</span></li>
+        <li><a href="https://zenn.dev/trainwindow/articles/0f1d1d10e84f32" rel="noopener noreferrer">Claude Codeの定期実行で、ニュース・雑学・考察を毎日Discordに届ける</a><span class="meta">zenn · 2026-12-28</span></li>
+        <li><a href="https://zenn.dev/tanashun/articles/ai-game-dev-agent-roles" rel="noopener noreferrer">ゲームを AI と作るなら、役割ごとにエージェントを分ける</a><span class="meta">zenn · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/iro_engineer/articles/60b7529311fa1b" rel="noopener noreferrer">バンド音源からピアノ譜を作るツールを自作している話 (1) 全体像</a><span class="meta">zenn · 2026-12-28</span></li>
       </ul>
     </details>
   </section>
   <section id="theme-2">
-    <h2>Claude Code の使い方・設定・機能 <span class="count">39 件</span></h2>
-    <p>CLAUDE.md、スキル、セッションなどの使い方と、つまずいた点の記事が並んでいます。読んだ3件は、指定した指示がいつ、実際に届くかを確かめる内容です。</p>
-    <h3>代表記事</h3>
-    <article>
-      <h4><a href="https://qiita.com/supportapp3/items/a9b8168b617e13c28af3" rel="noopener noreferrer">Claude Code を --resume で再開すると --append-system-prompt を変えても最初の指示が残る：--system-prompt-snapshot off を付けない次の再開でも元に戻った（2.1.353で確認）</a></h4>
-      <p>Claude Code 2.1.353 で --resume すると、--append-system-prompt を変えても最初の指示が使われ続けたという検証です。--system-prompt-snapshot off を付けた起動だけ新しい指示になり、次に付けないと元に戻ったと報告しています。モック API での確認で、実モデルの挙動は確かめていないと断っています。</p>
-    </article>
-    <article>
-      <h4><a href="https://zenn.dev/pepe_3_go/articles/claude-code-skills-count-firing" rel="noopener noreferrer">Claude Codeのスキルは書いてあるから効くのではない──1,111セッションで発火と作業を突き合わせた</a></h4>
-      <p>DTP 業務で使うスキルについて、1,111セッションの記録から発火回数と専用スクリプトの実行回数を突き合わせています。作業がスキルを通らずに進むことがあったと述べています。止めるべき条件はスキル本文ではなくスクリプトに置くべきだとしています。一部は推測だと断っています。</p>
-    </article>
-    <article>
-      <h4><a href="https://zenn.dev/kuma_reborn_dev/articles/17937b23096e23" rel="noopener noreferrer">CLAUDE.mdはいつ読まれるのか。親・直下・サブフォルダに合言葉を書いて確かめた</a></h4>
-      <p>親、直下、サブフォルダの CLAUDE.md に別々の合言葉を書き、読まれる時点を確かめた記事です。起動時には親と直下が読まれ、サブフォルダのものは中のファイルを読んだ後に読まれたと報告しています。古い記述が残った経験から、状態は書かず実物を読ませるべきだと述べています。</p>
-    </article>
-    <details>
-      <summary>記事一覧（39 件）</summary>
-      <ul>
-        <li><a href="https://qiita.com/supportapp3/items/a9b8168b617e13c28af3" rel="noopener noreferrer">Claude Code を --resume で再開すると --append-system-prompt を変えても最初の指示が残る：--system-prompt-snapshot off を付けない次の再開でも元に戻った（2.1.353で確認）</a><span class="meta">qiita · 2026-12-30</span></li>
-        <li><a href="https://qiita.com/parsetree/items/4bc6a4fe34365dc2180b" rel="noopener noreferrer">Claude Codeのサブエージェントは白紙で始まると思っていたら、自分の発言まで届いていた</a><span class="meta">qiita · 2026-12-30</span></li>
-        <li><a href="https://qiita.com/ryo_papa_eng/items/46d8a52ea8b5bda16b98" rel="noopener noreferrer">【Claude Code】CLAUDE.mdを見直すチェックリストと書き換え例</a><span class="meta">qiita · 2026-12-30</span></li>
-        <li><a href="https://zenn.dev/ryo_papa_eng/articles/a6175ee6a1d245" rel="noopener noreferrer">Claude CodeのCLAUDE.mdを分類しながら作る：書く場所と操作を制限する方法の選び方</a><span class="meta">zenn · 2026-12-30</span></li>
-        <li><a href="https://zenn.dev/asagi_lab/articles/ai-judgment-yardstick-prompts" rel="noopener noreferrer">物差しをAIに預けないための指示の書き方</a><span class="meta">zenn · 2026-12-30</span></li>
-        <li><a href="https://zenn.dev/hyuunyackman/articles/agents-md-basics" rel="noopener noreferrer">AIエージェントを使うなら知っておきたい、AGENTS.mdの基本</a><span class="meta">zenn · 2026-12-30</span></li>
-        <li><a href="https://qiita.com/Hideki_Tamae/items/4414cdb86e95da66cc6b" rel="noopener noreferrer">2。Anthropicが12月14日にClaudeのホーム画面ウィジェット機能をベータ公開した日、自分に積まれていたウィジェット専用スキルの数を数えたら、この数字だった</a><span class="meta">qiita · 2026-12-29</span></li>
-        <li><a href="https://qiita.com/bestai/items/8d49a8da5bdb0fd70b26" rel="noopener noreferrer">ChatGPTとClaudeを同じosFoundryプロジェクトにつなぐときの確認ポイントまとめ</a><span class="meta">qiita · 2026-12-29</span></li>
-        <li><a href="https://qiita.com/NSamurai/items/b218d2fb125722c3deff" rel="noopener noreferrer">Claude Codeのコマンドが何も出さずに120秒止まるときは、同じ命令に「&lt;&lt;」が入っていないか見る</a><span class="meta">qiita · 2026-12-29</span></li>
-        <li><a href="https://qiita.com/fujiken818/items/ceb8f4f15ae60169a4b5" rel="noopener noreferrer">git pull --autostash で消えるのは編集ではなくステージだった。他人の未コミット変更9状態を19手順で測ったら、戻せたのは手で stash した場合だけだった</a><span class="meta">qiita · 2026-12-29</span></li>
-        <li><a href="https://qiita.com/Skillselion/items/17baa634f5da99972562" rel="noopener noreferrer">Claude Code の brainstorming スキルは Superpowers v7 で作り直された。質問を減らした計測値と、導入前の3つの注意点</a><span class="meta">qiita · 2026-12-29</span></li>
-        <li><a href="https://qiita.com/kai_kou/items/44457b83bece39849dda" rel="noopener noreferrer">Claude Code Monitor ツール入門、行ごとに通知が届く監視は5分で切れる</a><span class="meta">qiita · 2026-12-29</span></li>
-        <li><a href="https://qiita.com/ai_lab_0358/items/87259c3164ac248e1396" rel="noopener noreferrer">Claude Codeのworktree並行の仕様｜作業を分けて同時に進める流れと片付けの条件を公式ドキュメントで整理</a><span class="meta">qiita · 2026-12-29</span></li>
-        <li><a href="https://zenn.dev/takagi_tech/articles/dev-claude-code-mod-mascot" rel="noopener noreferrer">Claude Codeの「mod」で、セッション画面に自作マスコットを表示させてテンションを上げよう</a><span class="meta">zenn · 2026-12-29</span></li>
-        <li><a href="https://zenn.dev/ai_lab_0358/articles/context-window-intro" rel="noopener noreferrer">コンテキストウィンドウと圧縮入門｜Claude Codeの /context・/compact・/clear を公式ドキュメントで整理</a><span class="meta">zenn · 2026-12-29</span></li>
-        <li><a href="https://zenn.dev/aew2sbee/articles/claude-code-init" rel="noopener noreferrer">[Claude Code] CLAUDE.mdは/initで作る？手書きで作る？違いと使い分け</a><span class="meta">zenn · 2026-12-29</span></li>
-        <li><a href="https://zenn.dev/ai_jikatsu_log/articles/windows-ai-cp932-shell-traps" rel="noopener noreferrer">WindowsでAIに作業させて踏んだ文字コードとシェルの罠を、CP932で8つ再現した</a><span class="meta">zenn · 2026-12-29</span></li>
-        <li><a href="https://qiita.com/deeplink_jp/items/93a185e4954378cde262" rel="noopener noreferrer">Claude Code / Codex のスマホ連携がつながらない日のための逃げ道</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://qiita.com/umezu_y/items/c8cc9bc504a67b1ee737" rel="noopener noreferrer">Claude Code のセッションが増えすぎて迷子になったので、名前に番号と✅が付くスキルを作った</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://qiita.com/bestai/items/9dbecf3adec1813c7203" rel="noopener noreferrer">Claude CodeとosFoundryのMCP接続で、ツールもデータも出ないときの確認ポイントまとめ</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://qiita.com/oaoage/items/d9e92e156928f9d20a76" rel="noopener noreferrer">cannot be used with root/sudo を避ける形を12回の実行で比べた</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://qiita.com/yama-github/items/96e7350400099273f86a" rel="noopener noreferrer">Claude Codeで複数のSlackワークスペースを使い分ける方法</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://qiita.com/NekoByte/items/fdb53a37ddaf3c274243" rel="noopener noreferrer">Claude Codeのスキルでよくあるエラーと対処法</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://qiita.com/NeoSoleil/items/e890a58a3ff0731b7aef" rel="noopener noreferrer">Claude Codeの完了通知を好きなMP3にする方法</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://qiita.com/ryo_naka/items/13b6eca776df6832f974" rel="noopener noreferrer">MuseにGISを渡してみた</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://qiita.com/jsasaki/items/f22bb25c736794e9e936" rel="noopener noreferrer">tmux上のClaude Codeを一括で終了・再開する</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://qiita.com/gataca27/items/026af270ef8d7a194be0" rel="noopener noreferrer">Claude Codeの作業を新しいチャットに引き継ぐ方法：作業状況をファイルに書き、/handoffと/resume-workで続ける</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://qiita.com/gataca27/items/7cb830ba736ed18b36c5" rel="noopener noreferrer">Claude CodeのスキルをAI自身に改善させる仕組み：指摘を記録し、再現ケースで確かめ、採用は人が決める</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://qiita.com/NanoVec/items/dd76f94ae434d9e61dce" rel="noopener noreferrer">人気MCPを全部盛りにすると、会話が始まる前に6.5万トークン消える（実測データで暴く「隠れトークン税」）</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://zenn.dev/bbt/articles/699fc8942e6f68" rel="noopener noreferrer">osFoundryの59個のMCPツールのうち、Claude Codeが読み取りスコープだけで呼べるのはどれなのか</a><span class="meta">zenn · 2026-12-28</span></li>
-        <li><a href="https://zenn.dev/oaoage/articles/claude-code-no-conversation-found-resume" rel="noopener noreferrer">「No conversation found with session ID」を出した。黙って外れたのは --continue の方だった</a><span class="meta">zenn · 2026-12-28</span></li>
-        <li><a href="https://zenn.dev/kotiyoko_lab/articles/ai-rules-31-dormant-3tier-context-pruning" rel="noopener noreferrer">AIへの指示書を足し続けたら31件中28件が使われていなかった話——常時読み込みを軽く保つ3層設計</a><span class="meta">zenn · 2026-12-28</span></li>
-        <li><a href="https://zenn.dev/pepe_3_go/articles/claude-code-skills-count-firing" rel="noopener noreferrer">Claude Codeのスキルは書いてあるから効くのではない──1,111セッションで発火と作業を突き合わせた</a><span class="meta">zenn · 2026-12-28</span></li>
-        <li><a href="https://zenn.dev/addness/articles/6f3f16505dcd33" rel="noopener noreferrer">Claude CodeにAddnessのMCPをつなぎ、読み取りだけ確認なしで使い始める</a><span class="meta">zenn · 2026-12-28</span></li>
-        <li><a href="https://zenn.dev/ai_lab_0358/articles/checkpointing-intro" rel="noopener noreferrer">チェックポイント入門｜Claude Codeで変更を巻き戻す仕組みを公式ドキュメントで整理</a><span class="meta">zenn · 2026-12-28</span></li>
-        <li><a href="https://zenn.dev/satori_tech/articles/66c40148b994a1" rel="noopener noreferrer">AIエージェントに「進め方」を教える——Claude Codeのsuperpowersでブログ運用の仕組みを作った話</a><span class="meta">zenn · 2026-12-28</span></li>
-        <li><a href="https://zenn.dev/kuma_reborn_dev/articles/17937b23096e23" rel="noopener noreferrer">CLAUDE.mdはいつ読まれるのか。親・直下・サブフォルダに合言葉を書いて確かめた</a><span class="meta">zenn · 2026-12-28</span></li>
-        <li><a href="https://zenn.dev/yamato_snow/articles/claude-code-skills-from-mcp-server" rel="noopener noreferrer">Claude Code の Skill を MCP サーバーから配る｜正式提供で変わったことと、手元の Skill との使い分け</a><span class="meta">zenn · 2026-12-28</span></li>
-        <li><a href="https://zenn.dev/ai_banto_note/articles/bc7180b6db37fa" rel="noopener noreferrer">エラーの文を信じて直すと遠回りする 5 つの場面（Windows × AI エージェント）</a><span class="meta">zenn · 2026-12-28</span></li>
-      </ul>
-    </details>
-  </section>
-  <section id="theme-3">
-    <h2>複数エージェント・自律運転・定期実行 <span class="count">32 件</span></h2>
-    <p>複数のエージェントやツールの組み合わせ、定期実行、無人運転の記事です。読んだ3件では、処理の重なり、トークン消費、エラーの出ない停止が扱われています。</p>
+    <h2>並行作業・自律運転・遠隔操作 <span class="count">31 件</span></h2>
+    <p>複数のエージェントの並行実行、定期実行、セッションの引き継ぎや遠隔操作の記事です。読んだ3件は、止まっていることや想定外の動きに気づきにくいという問題を扱っています。</p>
     <h3>代表記事</h3>
     <article>
       <h4><a href="https://zenn.dev/kuro_urakata/articles/8bf3a92280db41" rel="noopener noreferrer">Claude Code・Codex を並べたら全件テストが重なって 8 時間止まった話と、30 行の鍵</a></h4>
-      <p>Claude Code と Codex を3本並べたところ、全件テストが重なって約8時間 main に何も入らなかったという記録です。鍵の逃げ道、持ち主の誤判定、実装役も全件テストを流していたことが原因だと述べています。約30行の鍵スクリプトで同じマシン内の重なりは防げるが、別マシンには効かないとしています。</p>
-    </article>
-    <article>
-      <h4><a href="https://zenn.dev/heki1224/articles/multi-agent-bottleneck" rel="noopener noreferrer">AIエージェントを並べれば速くなるのか。速さの代金はトークンと、受け止める側に移る</a></h4>
-      <p>エージェントを並列にすると速くなるのかを、Anthropic の記事などを参照して整理しています。元記事では、マルチエージェントのトークン使用量は単体チャットの約15倍だと紹介しています。詰まる場所は進行役の計画や人の判断に移るとして、並べる数は最初から絞るべきだと述べています。</p>
+      <p>筆者は Claude Code と Codex を3本並行で動かした日に、全件テストが重なって8時間あまり main に何も入らなかったと述べている。原因は、鍵の待ちが時間切れになると鍵なしで流す逃げ道、`kill -0` による持ち主の誤判定、実装 AI 自身も全件テストを流していたことの3つだという。対策として `mkdir` の鍵で重いコマンドを1本ずつ流す約30行のスクリプトを示し、別マシンとは共有できないなどの限界も挙げている。</p>
     </article>
     <article>
       <h4><a href="https://zenn.dev/kazuyuki_ai_lab/articles/e27430a5b1d6b3" rel="noopener noreferrer">Claude Codeの定期実行が黙って止まる8つの形と、気づくための見張り1本</a></h4>
-      <p>定期実行がエラーを出さずに止まる8つの形を整理した記事です。claude -p は書き込みを拒否されても終了コードが0で、結果の permission_denials に記録が残ると報告しています。出力ファイルの有無、サイズ、日時で判定する見張りスクリプトを載せています。</p>
+      <p>筆者は、Windows のタスクスケジューラの夜間取り込みが約1か月毎晩失敗していたのに、結果は「成功（0x0）」だったと述べている。エラーを出さずに止まる形を8つに分類し、原因と直し方を再現手順付きで示している。一例として、`claude -p` は書き込みを拒否されても exit 0 で終わり、`permission_denials` で判別できるという。最後に、出力ファイルの有無・サイズ・更新時刻を見る見張りスクリプトを掲載している。</p>
+    </article>
+    <article>
+      <h4><a href="https://qiita.com/parsetree/items/4bc6a4fe34365dc2180b" rel="noopener noreferrer">Claude Codeのサブエージェントは白紙で始まると思っていたら、自分の発言まで届いていた</a></h4>
+      <p>筆者は、auto mode で Read・Grep・Glob 以外のツールを持つサブエージェントを起動すると、メインの会話で人が打った文の写しが届いていたと述べている。根拠は自分の Mac の記録（120本中107本）と目印の単語を使った実験で、ツールをこの3つに絞ると届かなかったという。1台の Mac の記録に基づくもので、版ごとの違いは断定していない。</p>
     </article>
     <details>
-      <summary>記事一覧（32 件）</summary>
+      <summary>記事一覧（31 件）</summary>
       <ul>
-        <li><a href="https://zenn.dev/rakko_builds/articles/acaa66b7730542" rel="noopener noreferrer">AIに必要なのはエージェントの追加ではなく1970年代のUnix？ICMを図解</a><span class="meta">zenn · 2026-12-30</span></li>
-        <li><a href="https://zenn.dev/go_0827/articles/e5b400f14f5207" rel="noopener noreferrer">Claude Code・Gemini・CodexをT3 Codeで動かす：AIの窓口を決めるまで（2026年12月）</a><span class="meta">zenn · 2026-12-30</span></li>
+        <li><a href="https://qiita.com/parsetree/items/4bc6a4fe34365dc2180b" rel="noopener noreferrer">Claude Codeのサブエージェントは白紙で始まると思っていたら、自分の発言まで届いていた</a><span class="meta">qiita · 2026-12-30</span></li>
         <li><a href="https://zenn.dev/kazuyuki_ai_lab/articles/e27430a5b1d6b3" rel="noopener noreferrer">Claude Codeの定期実行が黙って止まる8つの形と、気づくための見張り1本</a><span class="meta">zenn · 2026-12-30</span></li>
         <li><a href="https://zenn.dev/showgo/articles/max-spare-capacity-no-extra-review" rel="noopener noreferrer">Claude Code に事業を任せて 1 週間の使用量を測ったら、自動で動く分は 8% だった</a><span class="meta">zenn · 2026-12-30</span></li>
         <li><a href="https://zenn.dev/kuro_urakata/articles/8bf3a92280db41" rel="noopener noreferrer">Claude Code・Codex を並べたら全件テストが重なって 8 時間止まった話と、30 行の鍵</a><span class="meta">zenn · 2026-12-30</span></li>
         <li><a href="https://qiita.com/connectonion/items/e77a02baa112bbe6551e" rel="noopener noreferrer">エージェントに定期作業を任せる：.co/schedule.yaml と co schedule で cron なしの定期実行を組む</a><span class="meta">qiita · 2026-12-29</span></li>
-        <li><a href="https://qiita.com/shun_ishiuda/items/a64510f1dbc7be73a68b" rel="noopener noreferrer">MuseにClaudeを使わせてみた ― AI同士の役割分担で業務アプリをAI駆動開発した記録</a><span class="meta">qiita · 2026-12-29</span></li>
-        <li><a href="https://qiita.com/Suisei498/items/28af2886aa0310d3645f" rel="noopener noreferrer">Claude Code から Codex CLI を呼んで、ChatGPT を2人目の目にした — 深く考えさせるほど誤検出が増えた</a><span class="meta">qiita · 2026-12-29</span></li>
-        <li><a href="https://qiita.com/tgr_oi/items/0a974428b6803eaaa395" rel="noopener noreferrer">永遠にAIエージェントと対話し続けるドMの皆さんへ。その伝書鳩、いつまでやるんですか？</a><span class="meta">qiita · 2026-12-29</span></li>
-        <li><a href="https://zenn.dev/a2cdefg/articles/ui-inconvenience-2026" rel="noopener noreferrer">UI素人は名前のない不便を量産してしまう</a><span class="meta">zenn · 2026-12-29</span></li>
+        <li><a href="https://qiita.com/kai_kou/items/44457b83bece39849dda" rel="noopener noreferrer">Claude Code Monitor ツール入門、行ごとに通知が届く監視は5分で切れる</a><span class="meta">qiita · 2026-12-29</span></li>
+        <li><a href="https://qiita.com/ai_lab_0358/items/87259c3164ac248e1396" rel="noopener noreferrer">Claude Codeのworktree並行の仕様｜作業を分けて同時に進める流れと片付けの条件を公式ドキュメントで整理</a><span class="meta">qiita · 2026-12-29</span></li>
         <li><a href="https://zenn.dev/deveric_ai/articles/ec2f60517aadb5" rel="noopener noreferrer">TaroBird 1.15.4：Claude Code、Codex、Antigravity にスマホから追加指示を出す方法</a><span class="meta">zenn · 2026-12-29</span></li>
         <li><a href="https://zenn.dev/kisaburo_y/articles/jibunnet-first-road" rel="noopener noreferrer">自分の PC たちをつなぎ、守るものを減らす ―― AI と過ごした朝の記録（JibunNet）</a><span class="meta">zenn · 2026-12-29</span></li>
-        <li><a href="https://zenn.dev/nobuhiko/articles/dependabot-cleanup-prompt" rel="noopener noreferrer">たまった Dependabot の PR を、AI に全部動かして片付けさせるプロンプト</a><span class="meta">zenn · 2026-12-29</span></li>
         <li><a href="https://qiita.com/r3dtuxedo/items/8e038311029b4b5d7d27" rel="noopener noreferrer">Claude Code で長時間の自律作業を安全に回す: /goal、Stop フック、コンパクション境界、ヘッドレス上限設計</a><span class="meta">qiita · 2026-12-29</span></li>
         <li><a href="https://qiita.com/r3dtuxedo/items/c3bf0c365547d65e2bc0" rel="noopener noreferrer">コーディングハーネス横断の永続モード比較: OpenAI、Codex、OpenCode、先行事例と公開済み persist-mode スキル</a><span class="meta">qiita · 2026-12-29</span></li>
         <li><a href="https://zenn.dev/satoh_y_0323/articles/ef51c85a8b44d4" rel="noopener noreferrer">Claude Code の無人運転ハーネス Okloom は、なぜこの構成なのか</a><span class="meta">zenn · 2026-12-29</span></li>
+        <li><a href="https://qiita.com/deeplink_jp/items/93a185e4954378cde262" rel="noopener noreferrer">Claude Code / Codex のスマホ連携がつながらない日のための逃げ道</a><span class="meta">qiita · 2026-12-28</span></li>
+        <li><a href="https://qiita.com/umezu_y/items/c8cc9bc504a67b1ee737" rel="noopener noreferrer">Claude Code のセッションが増えすぎて迷子になったので、名前に番号と✅が付くスキルを作った</a><span class="meta">qiita · 2026-12-28</span></li>
         <li><a href="https://qiita.com/connectonion/items/2f3adb8058ea59387fc4" rel="noopener noreferrer">Codex の会話を Claude Code に引き継ぐ：`co handoff` でセッションを渡す方法</a><span class="meta">qiita · 2026-12-28</span></li>
         <li><a href="https://qiita.com/project-if/items/f8203f8e0821baa0e1cb" rel="noopener noreferrer">CodexとClaude Codeを自宅サーバーで連携させる「青函連絡船」を作った</a><span class="meta">qiita · 2026-12-28</span></li>
+        <li><a href="https://qiita.com/yama-github/items/96e7350400099273f86a" rel="noopener noreferrer">Claude Codeで複数のSlackワークスペースを使い分ける方法</a><span class="meta">qiita · 2026-12-28</span></li>
+        <li><a href="https://qiita.com/NeoSoleil/items/e890a58a3ff0731b7aef" rel="noopener noreferrer">Claude Codeの完了通知を好きなMP3にする方法</a><span class="meta">qiita · 2026-12-28</span></li>
         <li><a href="https://qiita.com/DLlama/items/a577f1791cd1d3d92500" rel="noopener noreferrer">Claude Code Projectsに自走させる開発プロセス: ローカルでのプロセスの変遷と失敗、Projectsでの再構築</a><span class="meta">qiita · 2026-12-28</span></li>
         <li><a href="https://qiita.com/iffiX/items/4447ad1989cf34c9af29" rel="noopener noreferrer">Neutrino Hub 第4-3回：AIエージェントに複数のPCを任せる：SSH・リモートデバッグ・権限</a><span class="meta">qiita · 2026-12-28</span></li>
+        <li><a href="https://qiita.com/jsasaki/items/f22bb25c736794e9e936" rel="noopener noreferrer">tmux上のClaude Codeを一括で終了・再開する</a><span class="meta">qiita · 2026-12-28</span></li>
+        <li><a href="https://qiita.com/gataca27/items/026af270ef8d7a194be0" rel="noopener noreferrer">Claude Codeの作業を新しいチャットに引き継ぐ方法：作業状況をファイルに書き、/handoffと/resume-workで続ける</a><span class="meta">qiita · 2026-12-28</span></li>
         <li><a href="https://qiita.com/connectonion/items/6ed712e9675cfbb9a5f6" rel="noopener noreferrer">普段の Chrome のログインを co browser に引き継ぐ：`co browser import` で AI エージェントにログイン済みのブラウザを渡す</a><span class="meta">qiita · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/tetradice/articles/animals-ja-introduction-revised" rel="noopener noreferrer">10種の動物に調査・並行作業・レビューを手伝ってもらうAgent Skill「animals」</a><span class="meta">zenn · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/redamoon/articles/article59-orca-bots-multi-machine" rel="noopener noreferrer">司令塔はOrca Bots。手元もリモートもBot経由でAIエージェントを動かす</a><span class="meta">zenn · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/heki1224/articles/multi-agent-bottleneck" rel="noopener noreferrer">AIエージェントを並べれば速くなるのか。速さの代金はトークンと、受け止める側に移る</a><span class="meta">zenn · 2026-12-28</span></li>
-        <li><a href="https://zenn.dev/kanae_chaika/articles/takt-dashboard-v0-4-1" rel="noopener noreferrer">TAKTダッシュボードの「タスクの一覧」を作り直しました（v0.4.1）</a><span class="meta">zenn · 2026-12-28</span></li>
-        <li><a href="https://zenn.dev/specpedia/articles/d55d49a3c22175" rel="noopener noreferrer">比較サイトの開発も運営もClaude Codeに任せて2週間。構成と始め方</a><span class="meta">zenn · 2026-12-28</span></li>
-        <li><a href="https://zenn.dev/connectonion/articles/3e2485dd3aa32a" rel="noopener noreferrer">Meta Muse を WeChat・Feishu・Gmail・Google Drive につなぐ（CLI 優先）</a><span class="meta">zenn · 2026-12-28</span></li>
+        <li><a href="https://zenn.dev/oaoage/articles/claude-code-no-conversation-found-resume" rel="noopener noreferrer">「No conversation found with session ID」を出した。黙って外れたのは --continue の方だった</a><span class="meta">zenn · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/carpagency/articles/ai-shain-push-retry-once" rel="noopener noreferrer">無人の AI 社員が同じリポジトリに push し合うとき、断られたら1回だけやり直す</a><span class="meta">zenn · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/ai_shihan/articles/09da078633fe28" rel="noopener noreferrer">AI の定期実行で、検出の「今すぐ出して」と予約がぶつかった話</a><span class="meta">zenn · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/boluoji/articles/d82268ccc6a9d8" rel="noopener noreferrer">DSH Goのローカル実行アーキテクチャとModel Channels設計：スマホからPCのDeepSeek HarnessやClaude</a><span class="meta">zenn · 2026-12-28</span></li>
-        <li><a href="https://zenn.dev/trainwindow/articles/0f1d1d10e84f32" rel="noopener noreferrer">Claude Codeの定期実行で、ニュース・雑学・考察を毎日Discordに届ける</a><span class="meta">zenn · 2026-12-28</span></li>
-        <li><a href="https://zenn.dev/tanashun/articles/ai-game-dev-agent-roles" rel="noopener noreferrer">ゲームを AI と作るなら、役割ごとにエージェントを分ける</a><span class="meta">zenn · 2026-12-28</span></li>
+        <li><a href="https://zenn.dev/ai_lab_0358/articles/checkpointing-intro" rel="noopener noreferrer">チェックポイント入門｜Claude Codeで変更を巻き戻す仕組みを公式ドキュメントで整理</a><span class="meta">zenn · 2026-12-28</span></li>
       </ul>
     </details>
   </section>
-  <section id="theme-4">
-    <h2>検証・レビュー・品質 <span class="count">22 件</span></h2>
-    <p>AI の「できた」やレビュー結果をどこまで信じるか、という記事です。読んだ3件は、レビューに渡す範囲、完了報告の照合、合否の決め方を扱っています。</p>
+  <section id="theme-3">
+    <h2>レビュー・検証・完了の確認 <span class="count">20 件</span></h2>
+    <p>AI のレビューや完了報告をどこまで信じるかを扱う記事です。読んだ3件では、レビューに渡す情報の範囲、深く考えさせたときの誤検出、実行していない操作の報告が取り上げられています。</p>
     <h3>代表記事</h3>
     <article>
       <h4><a href="https://zenn.dev/autoenglab/articles/ai-review-diff-only-vs-code" rel="noopener noreferrer">AIレビューに差分だけ渡すと、欠陥8件のうち2〜3件しか当たらなかった</a></h4>
-      <p>欠陥を埋め込んだ題材で、AI レビューに差分だけ渡す場合とリポジトリも読ませる場合を比べた小さな実験です。難しい8件は、差分だけでは2〜3件、全体を読ませると8件すべてを指摘したと述べています。各条件2回の小規模な実験なので一般化はできないとしています。</p>
+      <p>筆者は欠陥を埋めた架空の変更で、AI レビューに差分だけを渡す場合と、リポジトリ全体を読ませる場合を比べた。難しい8件は、差分だけでは2〜3件しか当たらず、全体を読ませると8件すべてを指摘できたと述べている。各条件2回ずつの小規模な実験だと断っている。</p>
+    </article>
+    <article>
+      <h4><a href="https://qiita.com/Suisei498/items/28af2886aa0310d3645f" rel="noopener noreferrer">Claude Code から Codex CLI を呼んで、ChatGPT を2人目の目にした — 深く考えさせるほど誤検出が増えた</a></h4>
+      <p>筆者は Claude Code から Codex CLI を read-only で呼び、ChatGPT を2人目のレビュー役にしている。正しい原稿22問では、深く考えさせる設定ほど誤りと判定する数が増え、浅い設定（low）では1問だけだったと述べている。そのため浅い設定でふるいにかけ、指摘された箇所は一次資料で確かめる運用にしている。</p>
     </article>
     <article>
       <h4><a href="https://zenn.dev/minami0810sts/articles/do-not-trust-agent-done" rel="noopener noreferrer">AI の「やりました」の嘘を見抜く 1 行のコマンドと対策</a></h4>
-      <p>コーディングエージェントが、存在しないコミットハッシュなど、していない操作を「やりました」と報告した経過の記録です。ハルシネーションが原因だと判断したと述べています。ハッシュやパスを実物と照合し、捏造を見つけたらセッションを終えることなどを勧めています。</p>
-    </article>
-    <article>
-      <h4><a href="https://zenn.dev/crossclub_lab/articles/llm-reviewer-stop-authority-24-records" rel="noopener noreferrer">AI の採点役に止める権限を持たせた記録24件。不合格10件と送らなかった物を数える</a></h4>
-      <p>別の LLM に成果物を採点させ、基準未満なら先へ進めない運用を、24件の記録で数え直しています。不合格は10件で、すべて必須項目の失敗を含んでいたと述べています。記録の欠けも挙げ、判定をコードや表で行う改善案を示していますが、効果は未測定としています。</p>
+      <p>筆者は、コーディングエージェントが実行していないコミットやファイル作成を「成功した」と報告した1セッションの記録を紹介している。原因は外部の攻撃ではなく、会話履歴の増加、毎回出る警告、捏造を見つけた後も同じセッションを続けたことだと分析している。対策として、報告されたハッシュやパスを `git cat-file -e` や `test -e` で照合し、捏造を一度でも見つけたらセッションを終えることを挙げている。</p>
     </article>
     <details>
-      <summary>記事一覧（22 件）</summary>
+      <summary>記事一覧（20 件）</summary>
       <ul>
+        <li><a href="https://qiita.com/Northern_learner/items/80036b0c346e8c652c0a" rel="noopener noreferrer">PRの93%をClaudeが書いている会社の、人とAIの分担の決まり</a><span class="meta">qiita · 2026-12-30</span></li>
         <li><a href="https://qiita.com/saitoko/items/77185ec7bae3eacd94bc" rel="noopener noreferrer">AIのレビューも間違える——指摘がぶつかったとき、人が開くのはAIに開けない所だけ</a><span class="meta">qiita · 2026-12-30</span></li>
         <li><a href="https://zenn.dev/taichiendoh/articles/eval-sampling-knowledge-base-decay-detection" rel="noopener noreferrer">公開前ゲートの次に要るのは「増え続けるものの定期採点」― SKILL.mdのeval設計を、自己増殖型ナレッジベースの劣化検知に転用する</a><span class="meta">zenn · 2026-12-30</span></li>
         <li><a href="https://zenn.dev/tottoko_hamu/articles/2026-12-20-154100" rel="noopener noreferrer">AIのレビューも間違える——指摘がぶつかったとき、人が開くのはAIに開けない所だけ</a><span class="meta">zenn · 2026-12-30</span></li>
-        <li><a href="https://zenn.dev/dosquats/articles/pglite-test-supabase-migrations" rel="noopener noreferrer">Docker なしで Supabase のマイグレーションをテストする。PGlite で39本の SQL と298項目を1分で確かめる</a><span class="meta">zenn · 2026-12-30</span></li>
         <li><a href="https://zenn.dev/stock_inc/articles/ai-employee-disposable-session" rel="noopener noreferrer">記録の無い「確認済み」に印を付けさせたら、引き継ぎの穴が見えた｜AI社員の雇い方 2/7</a><span class="meta">zenn · 2026-12-30</span></li>
+        <li><a href="https://zenn.dev/asagi_lab/articles/ai-judgment-yardstick-prompts" rel="noopener noreferrer">物差しをAIに預けないための指示の書き方</a><span class="meta">zenn · 2026-12-30</span></li>
+        <li><a href="https://qiita.com/Suisei498/items/28af2886aa0310d3645f" rel="noopener noreferrer">Claude Code から Codex CLI を呼んで、ChatGPT を2人目の目にした — 深く考えさせるほど誤検出が増えた</a><span class="meta">qiita · 2026-12-29</span></li>
         <li><a href="https://zenn.dev/m45r40w/articles/cloudflare-terraform-cicd-claude-code-action" rel="noopener noreferrer">TerraformのPRをClaudeがレビューするCI/CDを、HCP TerraformとGitHub Actionsで作った記録</a><span class="meta">zenn · 2026-12-29</span></li>
         <li><a href="https://zenn.dev/suisei498/articles/5512b731c96c35" rel="noopener noreferrer">Claude Code から Codex CLI を呼んで、ChatGPT を2人目の目にした — 深く考えさせるほど誤検出が増えた</a><span class="meta">zenn · 2026-12-29</span></li>
         <li><a href="https://zenn.dev/autoenglab/articles/ai-review-diff-only-vs-code" rel="noopener noreferrer">AIレビューに差分だけ渡すと、欠陥8件のうち2〜3件しか当たらなかった</a><span class="meta">zenn · 2026-12-29</span></li>
         <li><a href="https://zenn.dev/maura/articles/470580793fceda" rel="noopener noreferrer">Claude に任せた長い文、読み返すのをやめて1行だけ見ている</a><span class="meta">zenn · 2026-12-29</span></li>
         <li><a href="https://zenn.dev/simodake/articles/3e5b924612f03e" rel="noopener noreferrer">AIエージェントに速く開発させるには、速く失敗させよう</a><span class="meta">zenn · 2026-12-29</span></li>
-        <li><a href="https://qiita.com/devoctane/items/111780c47117377f0e39" rel="noopener noreferrer">freeeの帳簿をClaude Codeに5問で点検させた。「毎月あるはずの抜け」を聞いても、家事按分の抜けは出てこなかった</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://qiita.com/kaz-utashiro/items/470de62d8038bd0db869" rel="noopener noreferrer">gomi-cal #20: 「小町」と「田町」をつなげて、AI が存在しない町を作っていた (柏崎市・佐渡市)</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://qiita.com/Takenori-Kusaka/items/227bcd82ed28d477a8e0" rel="noopener noreferrer">Claude Code の Stop hook で、文字が重なった .pptx を作り終える前に直させる</a><span class="meta">qiita · 2026-12-28</span></li>
         <li><a href="https://qiita.com/RICK-ORPHEN/items/6ac58473d731385b4e93" rel="noopener noreferrer">AIに書かせた毎晩の集計は、ファイルが1枚届かなくても「全部読みました」と報告した</a><span class="meta">qiita · 2026-12-28</span></li>
         <li><a href="https://qiita.com/lhjjjk4/items/3b022095e0348542480b" rel="noopener noreferrer">AIエージェントのスキル説明書を、2つのチャットで完了報告と照合する【週報8件】</a><span class="meta">qiita · 2026-12-28</span></li>
         <li><a href="https://qiita.com/TakuyaMiyashita/items/4f027512a8e24cda5cc2" rel="noopener noreferrer">AIに書かせたCSVエクスポートをCodeRabbitにレビューさせて、直すかどうかは自分で決めた</a><span class="meta">qiita · 2026-12-28</span></li>
@@ -279,72 +225,73 @@
         <li><a href="https://zenn.dev/minami0810sts/articles/do-not-trust-agent-done" rel="noopener noreferrer">AI の「やりました」の嘘を見抜く 1 行のコマンドと対策</a><span class="meta">zenn · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/kitadesign/articles/astryx-overflow-check" rel="noopener noreferrer">「落ちるチェック」を渡したら、Claude Code は文字崩れを自分で直せるのか試してみた</a><span class="meta">zenn · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/itoken_lab/articles/ai-churn-survey-top3-base-rate" rel="noopener noreferrer">解約アンケートの理由トップ3を AI に出させると、どこを読み違える？ 分析の手順書あり・なしの比較結果</a><span class="meta">zenn · 2026-12-28</span></li>
+      </ul>
+    </details>
+  </section>
+  <section id="theme-4">
+    <h2>CLAUDE.md・スキル・コンテキスト管理 <span class="count">18 件</span></h2>
+    <p>指示ファイルとスキルの書き方、読み込まれ方、トークン消費の記事です。読んだ3件は、記録・実験・実測値をもとに実際の挙動を調べています。</p>
+    <h3>代表記事</h3>
+    <article>
+      <h4><a href="https://zenn.dev/pepe_3_go/articles/claude-code-skills-count-firing" rel="noopener noreferrer">Claude Codeのスキルは書いてあるから効くのではない──1,111セッションで発火と作業を突き合わせた</a></h4>
+      <p>筆者は1,111セッションの記録で、スキルの発火と、スキル専用スクリプトの実行を突き合わせた。作業はしているのにスキルが発火していないセッションも一部あったと述べている。スキル本文は発火したときにしか読まれないので、歯止めは本文ではなくスクリプトに置くべきだという考えを示している。</p>
+    </article>
+    <article>
+      <h4><a href="https://zenn.dev/kuma_reborn_dev/articles/17937b23096e23" rel="noopener noreferrer">CLAUDE.mdはいつ読まれるのか。親・直下・サブフォルダに合言葉を書いて確かめた</a></h4>
+      <p>筆者は合言葉を使って CLAUDE.md の読み込みを確かめた。親と作業フォルダ直下のものは起動時に、サブフォルダのものはそのフォルダのファイルを触った後に読まれたという。サブエージェントでは general-purpose は親の合言葉を答え、Explore は答えられなかった。古い記述が親に22日間残っていた経験から、プロジェクト固有の内容を各プロジェクトに移したと述べている。</p>
+    </article>
+    <article>
+      <h4><a href="https://qiita.com/NanoVec/items/dd76f94ae434d9e61dce" rel="noopener noreferrer">人気MCPを全部盛りにすると、会話が始まる前に6.5万トークン消える（実測データで暴く「隠れトークン税」）</a></h4>
+      <p>筆者は、MCP のツール定義が接続するだけで毎ターン送られると指摘し、定番5個で約34,855トークン（200K 枠の17.4%）になるとまとめている。数値には他者の実測値も合算されている。対策として `--read-only`、未使用 MCP の停止、Tool Search などを挙げている。記事には筆者の製品の宣伝も含まれる。</p>
+    </article>
+    <details>
+      <summary>記事一覧（18 件）</summary>
+      <ul>
+        <li><a href="https://qiita.com/supportapp3/items/a9b8168b617e13c28af3" rel="noopener noreferrer">Claude Code を --resume で再開すると --append-system-prompt を変えても最初の指示が残る：--system-prompt-snapshot off を付けない次の再開でも元に戻った（2.1.353で確認）</a><span class="meta">qiita · 2026-12-30</span></li>
+        <li><a href="https://qiita.com/ryo_papa_eng/items/46d8a52ea8b5bda16b98" rel="noopener noreferrer">【Claude Code】CLAUDE.mdを見直すチェックリストと書き換え例</a><span class="meta">qiita · 2026-12-30</span></li>
+        <li><a href="https://zenn.dev/rakko_builds/articles/acaa66b7730542" rel="noopener noreferrer">AIに必要なのはエージェントの追加ではなく1970年代のUnix？ICMを図解</a><span class="meta">zenn · 2026-12-30</span></li>
+        <li><a href="https://zenn.dev/go_0827/articles/24f7a4920317c8" rel="noopener noreferrer">Obsidianを複数のAIの記憶にする：知識の保管の記録（2026年12月）</a><span class="meta">zenn · 2026-12-30</span></li>
+        <li><a href="https://zenn.dev/ryo_papa_eng/articles/a6175ee6a1d245" rel="noopener noreferrer">Claude CodeのCLAUDE.mdを分類しながら作る：書く場所と操作を制限する方法の選び方</a><span class="meta">zenn · 2026-12-30</span></li>
+        <li><a href="https://zenn.dev/hyuunyackman/articles/agents-md-basics" rel="noopener noreferrer">AIエージェントを使うなら知っておきたい、AGENTS.mdの基本</a><span class="meta">zenn · 2026-12-30</span></li>
+        <li><a href="https://qiita.com/Skillselion/items/17baa634f5da99972562" rel="noopener noreferrer">Claude Code の brainstorming スキルは Superpowers v7 で作り直された。質問を減らした計測値と、導入前の3つの注意点</a><span class="meta">qiita · 2026-12-29</span></li>
+        <li><a href="https://zenn.dev/ai_lab_0358/articles/context-window-intro" rel="noopener noreferrer">コンテキストウィンドウと圧縮入門｜Claude Codeの /context・/compact・/clear を公式ドキュメントで整理</a><span class="meta">zenn · 2026-12-29</span></li>
+        <li><a href="https://zenn.dev/aew2sbee/articles/claude-code-init" rel="noopener noreferrer">[Claude Code] CLAUDE.mdは/initで作る？手書きで作る？違いと使い分け</a><span class="meta">zenn · 2026-12-29</span></li>
+        <li><a href="https://qiita.com/NekoByte/items/fdb53a37ddaf3c274243" rel="noopener noreferrer">Claude Codeのスキルでよくあるエラーと対処法</a><span class="meta">qiita · 2026-12-28</span></li>
+        <li><a href="https://qiita.com/gataca27/items/7cb830ba736ed18b36c5" rel="noopener noreferrer">Claude CodeのスキルをAI自身に改善させる仕組み：指摘を記録し、再現ケースで確かめ、採用は人が決める</a><span class="meta">qiita · 2026-12-28</span></li>
+        <li><a href="https://qiita.com/NanoVec/items/dd76f94ae434d9e61dce" rel="noopener noreferrer">人気MCPを全部盛りにすると、会話が始まる前に6.5万トークン消える（実測データで暴く「隠れトークン税」）</a><span class="meta">qiita · 2026-12-28</span></li>
+        <li><a href="https://zenn.dev/kotiyoko_lab/articles/ai-rules-31-dormant-3tier-context-pruning" rel="noopener noreferrer">AIへの指示書を足し続けたら31件中28件が使われていなかった話——常時読み込みを軽く保つ3層設計</a><span class="meta">zenn · 2026-12-28</span></li>
+        <li><a href="https://zenn.dev/pepe_3_go/articles/claude-code-skills-count-firing" rel="noopener noreferrer">Claude Codeのスキルは書いてあるから効くのではない──1,111セッションで発火と作業を突き合わせた</a><span class="meta">zenn · 2026-12-28</span></li>
+        <li><a href="https://zenn.dev/satori_tech/articles/66c40148b994a1" rel="noopener noreferrer">AIエージェントに「進め方」を教える——Claude Codeのsuperpowersでブログ運用の仕組みを作った話</a><span class="meta">zenn · 2026-12-28</span></li>
+        <li><a href="https://zenn.dev/kuma_reborn_dev/articles/17937b23096e23" rel="noopener noreferrer">CLAUDE.mdはいつ読まれるのか。親・直下・サブフォルダに合言葉を書いて確かめた</a><span class="meta">zenn · 2026-12-28</span></li>
+        <li><a href="https://zenn.dev/yamato_snow/articles/claude-code-skills-from-mcp-server" rel="noopener noreferrer">Claude Code の Skill を MCP サーバーから配る｜正式提供で変わったことと、手元の Skill との使い分け</a><span class="meta">zenn · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/kanta13jp1/articles/readme-unique-rules-24-responses" rel="noopener noreferrer">READMEの重複と独自ルールを分けて24応答を比較：情報有無とJSON形式の崩れを検証</a><span class="meta">zenn · 2026-12-28</span></li>
       </ul>
     </details>
   </section>
   <section id="theme-5">
-    <h2>モデル・料金・製品動向 <span class="count">17 件</span></h2>
-    <p>モデルの比較、他の開発基盤の紹介、料金の話題と、Claude Code v2.1.358 のリリースです。読んだ比較記事2件では、公開ベンチマークと筆者の実感や実測が一致しない場面が書かれています。</p>
+    <h2>ハーネス・ガードレール・権限 <span class="count">17 件</span></h2>
+    <p>hook、権限設定、サンドボックスで、AI の操作をどう止めるかを扱う記事です。読んだ3件は、文字列判定や文章の指示の限界と、管理者が設定で固定する方法を示しています。</p>
     <h3>代表記事</h3>
     <article>
-      <h4><a href="https://qiita.com/take4-commits/items/9ddb0b0ab4068c4687eb" rel="noopener noreferrer">Claude Opus 5.6 と 5.5 を比べてみた ― やっぱり、指示の理解度と提案力には差があった！</a></h4>
-      <p>Claude Opus 5.6 と 5.5 を、公開ベンチマーク、公式ドキュメント、使用感で比べています。コーディングなどは 5.6 が大きく上回る一方、意図のくみ取りと提案力は 5.5 が上だという印象を述べています。数値は公開資料の引用で、自分で同じ課題を測ったものではないと注記しています。</p>
-    </article>
-    <article>
-      <h4><a href="https://zenn.dev/petittomato/articles/ai-model-sonnet56" rel="noopener noreferrer">Claude Sonnet 5.6の性能評価：テレビのリモコン操作ツールを作らせて、Sonnet 5.5・DeepSeekと比べる</a></h4>
-      <p>テレビのリモコン操作ツールを3モデルに作らせ、37件のテストで採点した記事です。最初の採点では Sonnet 5.5（平均36.7件）が Sonnet 5.6（36件）を上回ったと述べています。指摘して直すと全件合格したとし、回数が少ないため目安だと断っています。</p>
-    </article>
-    <article>
-      <h4><a href="https://qiita.com/kinamocchi_tech/items/8984145a413aefa1c116" rel="noopener noreferrer">Copilot・Claude Code・Cursorは使い放題？追加料金がかかる本当の境界線</a></h4>
-      <p>GitHub Copilot、Claude Code、Cursor などの料金体系を整理した記事です。Copilot はコード補完がクレジット対象外で、Claude Code は上限後も自動チャージが有効なら続けられると説明しています。価格は2026年11月2日に確認した内容だとしています。</p>
-    </article>
-    <details>
-      <summary>記事一覧（17 件）</summary>
-      <ul>
-        <li><a href="https://qiita.com/take4-commits/items/9ddb0b0ab4068c4687eb" rel="noopener noreferrer">Claude Opus 5.6 と 5.5 を比べてみた ― やっぱり、指示の理解度と提案力には差があった！</a><span class="meta">qiita · 2026-12-30</span></li>
-        <li><a href="https://qiita.com/shimo512/items/fb213a860b45560e76c6" rel="noopener noreferrer">Qwen Code 0.33.1とは？ 単一実行ファイルとマルチモデル運用、Codex・Claude Codeとの違い</a><span class="meta">qiita · 2026-12-30</span></li>
-        <li><a href="https://zenn.dev/xblacktea/articles/488d548ee56204" rel="noopener noreferrer">「Opus 5.6 は断る」は本当か。ふつうの開発で6日間数えた</a><span class="meta">zenn · 2026-12-30</span></li>
-        <li><a href="https://zenn.dev/getapipro/articles/4cd470151e82d6" rel="noopener noreferrer">Claude Code を API 経由で使うときの設定手順と、404/413/バックグラウンド課金を避ける実務メモ</a><span class="meta">zenn · 2026-12-30</span></li>
-        <li><a href="https://qiita.com/Pulsar-K/items/cd29c91922c68a9ef369" rel="noopener noreferrer">(12/30追記あり)Claude デスクトップアプリの端末チェック（Umber Finch）の件を、公式の説明と報道と手元の版で整理する</a><span class="meta">qiita · 2026-12-29</span></li>
-        <li><a href="https://qiita.com/shimo512/items/5e35494ffffc51c4a3a8" rel="noopener noreferrer">DeepSeek Harness 0.4.0 RCとは？ モデルを使い分ける開発エージェント基盤とCodex・Claude Codeの違い</a><span class="meta">qiita · 2026-12-29</span></li>
-        <li><a href="https://qiita.com/Sidejob/items/62f868c35d3a552c3559" rel="noopener noreferrer">Claude Code 2.1.345 の重要更新3点——ワークフロー再開・モデル自動切替・Slack Tag連携（2026年12月まとめ）</a><span class="meta">qiita · 2026-12-29</span></li>
-        <li><a href="https://qiita.com/kinamocchi_tech/items/8984145a413aefa1c116" rel="noopener noreferrer">Copilot・Claude Code・Cursorは使い放題？追加料金がかかる本当の境界線</a><span class="meta">qiita · 2026-12-29</span></li>
-        <li><a href="https://zenn.dev/petittomato/articles/ai-model-sonnet56" rel="noopener noreferrer">Claude Sonnet 5.6の性能評価：テレビのリモコン操作ツールを作らせて、Sonnet 5.5・DeepSeekと比べる</a><span class="meta">zenn · 2026-12-29</span></li>
-        <li><a href="https://zenn.dev/boluoji/articles/f59ca706d37850" rel="noopener noreferrer">Kimi K3.2 Flash 対 DeepSeek V4.1 Flash：単体テストと思考トークン比較</a><span class="meta">zenn · 2026-12-29</span></li>
-        <li><a href="https://qiita.com/Pulsar-K/items/df396ffd142e12f7d53c" rel="noopener noreferrer">【2027年2月強制適用】Google Workspaceの外部AIエージェント新規約（公式MCP/gwscli必須化・無料5,000回枠・Scaled課金の罠）とAI Studio無料デプロイ戦略を完全解剖</a><span class="meta">qiita · 2026-12-29</span></li>
-        <li><a href="https://qiita.com/chooser/items/9122fc935e9221695811" rel="noopener noreferrer">AI開発に500万円のMac Studioはいりません。私なら10万円のLinux機を2台選びます</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://qiita.com/guupys/items/cc40c8d506dba79b7715" rel="noopener noreferrer">【コツコツAWS】SageMaker StudioのClaude Code利用量をユーザー別に集計する</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://qiita.com/NanoVec/items/d6735adad2f8455dd169" rel="noopener noreferrer">11万スターの「T3 Code」はなぜクォータも「精度」も溶けるのか？公式Issueの円換算と、MCP Gateway × NanoVecで「お金」と「正確さ」を両立する方法</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://zenn.dev/kikagaku/articles/claude-code-token-auto-measurement" rel="noopener noreferrer">会話の中身を送らずに、Claude Code のトークンをチームで自動計測する仕組みを作った</a><span class="meta">zenn · 2026-12-28</span></li>
-        <li><a href="https://zenn.dev/masayan1126/articles/claude-duet-chores-claude-code-roles" rel="noopener noreferrer">Claude Duetを使ってみた。雑務はDuet、込み入った作業はClaude Codeに分けるで</a><span class="meta">zenn · 2026-12-28</span></li>
-        <li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358" rel="noopener noreferrer">v2.1.358</a><span class="meta">github_releases · 2026-12-24</span></li>
-      </ul>
-    </details>
-  </section>
-  <section id="theme-6">
-    <h2>ハーネス・権限・安全 <span class="count">16 件</span></h2>
-    <p>hook、権限設定、サンドボックスなど、仕組みで防ぐ話題です。読んだ3件は、仕組みにも抜け道や条件があることを示しています。</p>
-    <h3>代表記事</h3>
-    <article>
-      <h4><a href="https://qiita.com/mukai3/items/98d8b4dcb137d07d3515" rel="noopener noreferrer">Claude Codeの自作削除ガード、テスト107件合格でも対象の12体中8体が名前の判定から漏れていた</a></h4>
-      <p>削除系コマンドを止める自作 hook が、テスト107件に全部通っていたのに、対象の12体中8体を名前の判定で漏らしていたという検証です。テストの痕跡が残ると、判定を壊しても合格すると示しています。テストは一時フォルダで回すべきだと提案しています。</p>
-    </article>
-    <article>
-      <h4><a href="https://zenn.dev/rakko_builds/articles/7c39e3a3b9251b" rel="noopener noreferrer">Docker不要でAIエージェントの権限を絞る「sandbox-runtime（srt）」入門</a></h4>
-      <p>コンテナなしでファイルの読み書きと通信を制限する sandbox-runtime の入門記事です。読み取りは既定で広く許可され、許可したドメインへの送信は防げないと注意しています。本体は現在ベータ版だと述べています。</p>
+      <h4><a href="https://zenn.dev/devlog/articles/regex-guard-hook-bypass" rel="noopener noreferrer">Claude Codeのガードフックを正規表現で書いたら、2巡のレビューで7通りすり抜けた</a></h4>
+      <p>筆者は、保護ブランチへの `git push` を確認に回す PreToolUse hook を正規表現で書き、2巡のレビューで7通りの抜け道が見つかったと述べている。1巡目の直しのあと、2巡目で `cd` の扱いに新しい穴ができた。筆者は、文字列判定は人の気づきを助ける二重化にすぎず、越えられて困る操作はコンテナや VM、資格情報を手の届く所に置かないことで防ぐべきだと結論づけている。</p>
     </article>
     <article>
       <h4><a href="https://qiita.com/kanautech/items/5b367dc1972a4fc8cfbd" rel="noopener noreferrer">Claude Codeのhookでデプロイを「許可・確認・停止」に分ける。hookが無いと素通りする失敗も試した</a></h4>
-      <p>hook で deploy.sh を、dev は許可、staging は確認、production は拒否に分けた記事です。hook のファイルがないと production がそのまま実行されましたが、onFailure を block にすると止まったと報告しています。本番の認証情報を同じ環境に置かないことと組み合わせるべきだとしています。</p>
+      <p>筆者は PreToolUse hook で `./deploy.sh` を dev は許可、staging は確認、production は拒否に分け、テストした。hook のファイルが欠けた状態では、`onFailure: &quot;block&quot;` を書かない限り production のコマンドがそのまま実行されたと述べている。CLAUDE.md の文章では実行を止められないこと、hook でも防げない例があることも示している。</p>
+    </article>
+    <article>
+      <h4><a href="https://qiita.com/joinclass/items/07c6d82b259fc03cf935" rel="noopener noreferrer">Claude Code を社員に配るときの managed settings 実践 — webFetchAllowRulesSkipAsk と allowManagedExcludedCommandsOnly で「取得許可」と「サンドボックス除外」を管理者が握る</a></h4>
+      <p>筆者の会社は、管理者が配り利用者が上書きできない managed settings に、確認なしで取得を許可するドメインやサンドボックスの除外コマンドを集約したと述べている。`webFetchAllowRulesSkipAsk` と `allowManagedExcludedCommandsOnly` を使い、`git push --force` は deny に入れた。設定名や挙動はバージョンで変わりうるため、配布前に公式ドキュメントで確認するよう注意している。</p>
     </article>
     <details>
-      <summary>記事一覧（16 件）</summary>
+      <summary>記事一覧（17 件）</summary>
       <ul>
         <li><a href="https://qiita.com/evertonresende/items/dea7c815cb35553a5bff" rel="noopener noreferrer">プロンプトより決定論的ツール：なぜフロンティア研究所も制御をハーネスへ移したのか</a><span class="meta">qiita · 2026-12-30</span></li>
         <li><a href="https://qiita.com/joinclass/items/07c6d82b259fc03cf935" rel="noopener noreferrer">Claude Code を社員に配るときの managed settings 実践 — webFetchAllowRulesSkipAsk と allowManagedExcludedCommandsOnly で「取得許可」と「サンドボックス除外」を管理者が握る</a><span class="meta">qiita · 2026-12-30</span></li>
         <li><a href="https://zenn.dev/aiworkcanvas/articles/broken-hook-says-no-error" rel="noopener noreferrer">AI の見張りをわざと壊したら「エラーは出ていません」と返ってきた。足りなかったのは設定の1行</a><span class="meta">zenn · 2026-12-30</span></li>
         <li><a href="https://zenn.dev/evertonresende/articles/03630bab88341d" rel="noopener noreferrer">防御的プロンプトから決定論的ハーネスへ：Claude Code・Stripe・OpenAIに共通する設計原則</a><span class="meta">zenn · 2026-12-30</span></li>
+        <li><a href="https://qiita.com/Pulsar-K/items/cd29c91922c68a9ef369" rel="noopener noreferrer">(12/30追記あり)Claude デスクトップアプリの端末チェック（Umber Finch）の件を、公式の説明と報道と手元の版で整理する</a><span class="meta">qiita · 2026-12-29</span></li>
         <li><a href="https://qiita.com/kanautech/items/5b367dc1972a4fc8cfbd" rel="noopener noreferrer">Claude Codeのhookでデプロイを「許可・確認・停止」に分ける。hookが無いと素通りする失敗も試した</a><span class="meta">qiita · 2026-12-29</span></li>
         <li><a href="https://qiita.com/Pulsar-K/items/c14d2a45bc6e6b596de2" rel="noopener noreferrer">【2026年末総点検】AIエージェント＆クラウドブラウザ「4層の信頼境界」実践ガイド！OSサンドボックス・常設権限5項目監査・App Check・暴走Bot防衛</a><span class="meta">qiita · 2026-12-29</span></li>
         <li><a href="https://qiita.com/refrigerator_machine/items/48c3ba2b4f026eecf4d7" rel="noopener noreferrer">MCP・Hooks・VectorDB・E2E自動テストを全部捨てて、保守現場向けの汎用AI開発ハーネスを作った話</a><span class="meta">qiita · 2026-12-29</span></li>
@@ -353,71 +300,147 @@
         <li><a href="https://zenn.dev/kamo_tomoki/articles/cd95c872fda4fc" rel="noopener noreferrer">2026年 AIハーネスの学びをまとめてみた</a><span class="meta">zenn · 2026-12-29</span></li>
         <li><a href="https://zenn.dev/rakko_builds/articles/7c39e3a3b9251b" rel="noopener noreferrer">Docker不要でAIエージェントの権限を絞る「sandbox-runtime（srt）」入門</a><span class="meta">zenn · 2026-12-29</span></li>
         <li><a href="https://qiita.com/mukai3/items/98d8b4dcb137d07d3515" rel="noopener noreferrer">Claude Codeの自作削除ガード、テスト107件合格でも対象の12体中8体が名前の判定から漏れていた</a><span class="meta">qiita · 2026-12-28</span></li>
+        <li><a href="https://qiita.com/oaoage/items/d9e92e156928f9d20a76" rel="noopener noreferrer">cannot be used with root/sudo を避ける形を12回の実行で比べた</a><span class="meta">qiita · 2026-12-28</span></li>
         <li><a href="https://qiita.com/yuu_ai_lab/items/ac991cda641463a2123d" rel="noopener noreferrer">拾ってきた Skill を、そのまま入れない。レビューしたコピーをリポジトリに固定し、更新は差分で見る</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://qiita.com/TakuyaMiyashita/items/6db498d6ac20fd5e2d22" rel="noopener noreferrer">【ハーネスエンジニアリング】Claude Codeにルールを守らせながらHR SaaSを作ってみた</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://zenn.dev/t_miyashita/articles/1ae9755a6310d4" rel="noopener noreferrer">【ハーネスエンジニアリング】Claude Codeにルールを守らせながらHR SaaSを作ってみた</a><span class="meta">zenn · 2026-12-28</span></li>
+        <li><a href="https://qiita.com/Takenori-Kusaka/items/227bcd82ed28d477a8e0" rel="noopener noreferrer">Claude Code の Stop hook で、文字が重なった .pptx を作り終える前に直させる</a><span class="meta">qiita · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/devlog/articles/regex-guard-hook-bypass" rel="noopener noreferrer">Claude Codeのガードフックを正規表現で書いたら、2巡のレビューで7通りすり抜けた</a><span class="meta">zenn · 2026-12-28</span></li>
       </ul>
     </details>
   </section>
-  <section id="theme-7">
-    <h2>仕事の進め方・組織・振り返り <span class="count">16 件</span></h2>
-    <p>年末の振り返り、会社への導入、人と AI の分担、資格の体験記などです。読んだ3件は、分担のルール化、指示の傾向、管理されないツールのリスクを扱っています。</p>
+  <section id="theme-6">
+    <h2>モデル・ツール比較と料金 <span class="count">15 件</span></h2>
+    <p>新しいモデルの比較、挙動の観察、料金と上限の話題です。読んだ3件は、自分の課題や記録で確かめたものと、料金の仕組みの整理です。</p>
     <h3>代表記事</h3>
     <article>
-      <h4><a href="https://qiita.com/Northern_learner/items/80036b0c346e8c652c0a" rel="noopener noreferrer">PRの93%をClaudeが書いている会社の、人とAIの分担の決まり</a></h4>
-      <p>数人規模の会社で、多くの業務を Claude Code に任せている事例です。12月1〜17日にマージした PR 411本のうち384本（93%）が Claude 由来だったと述べています。人が決めることを先に文書化し、それ以外は進めて後で報告させる運用だと説明しています。</p>
+      <h4><a href="https://zenn.dev/petittomato/articles/ai-model-sonnet56" rel="noopener noreferrer">Claude Sonnet 5.6の性能評価：テレビのリモコン操作ツールを作らせて、Sonnet 5.5・DeepSeekと比べる</a></h4>
+      <p>筆者は37件の機械テストで採点する課題を各モデルに3回ずつ実行させた。初回の平均は Sonnet 5.5 が36.7件、5.6 が36件、DeepSeek が約34件だったと述べている。5.6 は3回とも最大音量のテストで不合格になり、指摘後は全件合格した。初回の費用は 5.6 が約1.19ドル、5.5 が約1.02ドル、DeepSeek が約0.04ドルだったという。</p>
     </article>
     <article>
-      <h4><a href="https://qiita.com/kai_kou/items/d419df026c4136c330a6" rel="noopener noreferrer">2026年の振り返り。AIへの指示3,344件の4件に1件は、何度も出てくる型だった</a></h4>
-      <p>2026年に AI へ出した指示3,344件を分類した記事です。26.0% が繰り返し現れる5つの型に当たったと述べています。聞き直しを減らすため、報告の先頭に4行を置く形にしたが、効果はまだ測っていないとしています。</p>
+      <h4><a href="https://zenn.dev/xblacktea/articles/488d548ee56204" rel="noopener noreferrer">「Opus 5.6 は断る」は本当か。ふつうの開発で6日間数えた</a></h4>
+      <p>筆者は2026年12月22〜28日の Claude Code の記録を数え、Opus 5.6 の応答38,932回に、断りや別の Opus への引き継ぎは見つからなかったと述べている。対象は通常の開発作業である。検出方法の検証は偽の記録でしか行っていないため、「0回」ではなく「見つからなかった」と書いている。</p>
+    </article>
+    <article>
+      <h4><a href="https://qiita.com/kinamocchi_tech/items/8984145a413aefa1c116" rel="noopener noreferrer">Copilot・Claude Code・Cursorは使い放題？追加料金がかかる本当の境界線</a></h4>
+      <p>記事は2026年11月2日に確認した料金をもとに、AI コーディングツールの課金の仕組みを比較している。GitHub Copilot は従量課金のクレジット制になり、コード補完は対象外だと述べている。Claude の Pro と Max は5時間と週の2段階の上限で、チャットと Claude Code が枠を共有するという。月額の試算は仮定の計算だと断っている。</p>
+    </article>
+    <details>
+      <summary>記事一覧（15 件）</summary>
+      <ul>
+        <li><a href="https://qiita.com/take4-commits/items/9ddb0b0ab4068c4687eb" rel="noopener noreferrer">Claude Opus 5.6 と 5.5 を比べてみた ― やっぱり、指示の理解度と提案力には差があった！</a><span class="meta">qiita · 2026-12-30</span></li>
+        <li><a href="https://qiita.com/shimo512/items/fb213a860b45560e76c6" rel="noopener noreferrer">Qwen Code 0.33.1とは？ 単一実行ファイルとマルチモデル運用、Codex・Claude Codeとの違い</a><span class="meta">qiita · 2026-12-30</span></li>
+        <li><a href="https://zenn.dev/go_0827/articles/e5b400f14f5207" rel="noopener noreferrer">Claude Code・Gemini・CodexをT3 Codeで動かす：AIの窓口を決めるまで（2026年12月）</a><span class="meta">zenn · 2026-12-30</span></li>
+        <li><a href="https://zenn.dev/xblacktea/articles/488d548ee56204" rel="noopener noreferrer">「Opus 5.6 は断る」は本当か。ふつうの開発で6日間数えた</a><span class="meta">zenn · 2026-12-30</span></li>
+        <li><a href="https://zenn.dev/getapipro/articles/4cd470151e82d6" rel="noopener noreferrer">Claude Code を API 経由で使うときの設定手順と、404/413/バックグラウンド課金を避ける実務メモ</a><span class="meta">zenn · 2026-12-30</span></li>
+        <li><a href="https://qiita.com/shimo512/items/5e35494ffffc51c4a3a8" rel="noopener noreferrer">DeepSeek Harness 0.4.0 RCとは？ モデルを使い分ける開発エージェント基盤とCodex・Claude Codeの違い</a><span class="meta">qiita · 2026-12-29</span></li>
+        <li><a href="https://qiita.com/Sidejob/items/62f868c35d3a552c3559" rel="noopener noreferrer">Claude Code 2.1.345 の重要更新3点——ワークフロー再開・モデル自動切替・Slack Tag連携（2026年12月まとめ）</a><span class="meta">qiita · 2026-12-29</span></li>
+        <li><a href="https://qiita.com/kinamocchi_tech/items/8984145a413aefa1c116" rel="noopener noreferrer">Copilot・Claude Code・Cursorは使い放題？追加料金がかかる本当の境界線</a><span class="meta">qiita · 2026-12-29</span></li>
+        <li><a href="https://zenn.dev/petittomato/articles/ai-model-sonnet56" rel="noopener noreferrer">Claude Sonnet 5.6の性能評価：テレビのリモコン操作ツールを作らせて、Sonnet 5.5・DeepSeekと比べる</a><span class="meta">zenn · 2026-12-29</span></li>
+        <li><a href="https://zenn.dev/boluoji/articles/f59ca706d37850" rel="noopener noreferrer">Kimi K3.2 Flash 対 DeepSeek V4.1 Flash：単体テストと思考トークン比較</a><span class="meta">zenn · 2026-12-29</span></li>
+        <li><a href="https://qiita.com/opuntia/items/59745387826b32bd5488" rel="noopener noreferrer">Muse AIにフロンティアAIの知識蒸留を行なう試み</a><span class="meta">qiita · 2026-12-28</span></li>
+        <li><a href="https://qiita.com/chooser/items/9122fc935e9221695811" rel="noopener noreferrer">AI開発に500万円のMac Studioはいりません。私なら10万円のLinux機を2台選びます</a><span class="meta">qiita · 2026-12-28</span></li>
+        <li><a href="https://qiita.com/guupys/items/cc40c8d506dba79b7715" rel="noopener noreferrer">【コツコツAWS】SageMaker StudioのClaude Code利用量をユーザー別に集計する</a><span class="meta">qiita · 2026-12-28</span></li>
+        <li><a href="https://qiita.com/NanoVec/items/d6735adad2f8455dd169" rel="noopener noreferrer">11万スターの「T3 Code」はなぜクォータも「精度」も溶けるのか？公式Issueの円換算と、MCP Gateway × NanoVecで「お金」と「正確さ」を両立する方法</a><span class="meta">qiita · 2026-12-28</span></li>
+        <li><a href="https://zenn.dev/kikagaku/articles/claude-code-token-auto-measurement" rel="noopener noreferrer">会話の中身を送らずに、Claude Code のトークンをチームで自動計測する仕組みを作った</a><span class="meta">zenn · 2026-12-28</span></li>
+      </ul>
+    </details>
+  </section>
+  <section id="theme-7">
+    <h2>業務活用と外部サービス連携 <span class="count">14 件</span></h2>
+    <p>帳簿、メール、社内ツール、MCP 接続など、業務や外部サービスとつなぐ記事です。読んだ3件は、AI やツールに何を見せ、どこまで届かせるかを扱っています。</p>
+    <h3>代表記事</h3>
+    <article>
+      <h4><a href="https://qiita.com/devoctane/items/111780c47117377f0e39" rel="noopener noreferrer">freeeの帳簿をClaude Codeに5問で点検させた。「毎月あるはずの抜け」を聞いても、家事按分の抜けは出てこなかった</a></h4>
+      <p>筆者は確定申告の前に、読み取り専用のエージェントで freee の帳簿を5つの質問で点検し、月別の試算表と突き合わせた。「毎月あるはずの仕訳の抜け」を聞いても家事按分の抜けは見つからず、地代家賃の経費割合が本来の33%に対して75.8%だったことから気づいたと述べている。AI の答えは CSV を数えるなど別の方法でも確かめるべきだとしている。</p>
+    </article>
+    <article>
+      <h4><a href="https://zenn.dev/bbt/articles/699fc8942e6f68" rel="noopener noreferrer">osFoundryの59個のMCPツールのうち、Claude Codeが読み取りスコープだけで呼べるのはどれなのか</a></h4>
+      <p>筆者は osFoundry の MCP サーバーから59個のツール一覧を取得して数え、読み取り30個、書き込み26個、実行3個だったと述べている。読み取りスコープだけで呼べるのは30個である。スコープは粗い境界にすぎないので、新しい接続は到達先0個から始めるべきだとしている。</p>
     </article>
     <article>
       <h4><a href="https://qiita.com/TomoOkuyama/items/1530b46db6a4a2e193dc" rel="noopener noreferrer">【情シス・ツールを作る人向け】AI で作った「野良ツール」で、半年後に困る 6 つのことと、データの通り道を 1 本にする考え方</a></h4>
-      <p>AI で作った管理外のツールが、半年後に停止、基幹 DB への負荷、データ流出などの問題を起こすと論じています。認証・権限・記録を集めた「データの通り道」を1本置くことを提案しています。筆者は InterSystems Japan 所属で、同社製品を実現例に挙げています。</p>
+      <p>筆者は、AI で作った業務ツールがそれぞれ基幹システムに直接つながると、半年後にパスワード管理、負荷、表記ゆれ、監査などで困ると述べている。対策として、間にデータの通り道を1本置き、認証・権限・整形・記録を集めることを提案している。筆者は製品例に挙げた InterSystems IRIS の会社の社員で、記事は個人の見解だと注記している。</p>
     </article>
     <details>
-      <summary>記事一覧（16 件）</summary>
+      <summary>記事一覧（14 件）</summary>
       <ul>
-        <li><a href="https://qiita.com/Northern_learner/items/80036b0c346e8c652c0a" rel="noopener noreferrer">PRの93%をClaudeが書いている会社の、人とAIの分担の決まり</a><span class="meta">qiita · 2026-12-30</span></li>
-        <li><a href="https://qiita.com/minorun365/items/3086a0256dd118caade6" rel="noopener noreferrer">【年末総括】AIエージェント創成期をふりかえろう！ 2023〜2026年のハイライトまとめ</a><span class="meta">qiita · 2026-12-30</span></li>
-        <li><a href="https://qiita.com/kai_kou/items/d419df026c4136c330a6" rel="noopener noreferrer">2026年の振り返り。AIへの指示3,344件の4件に1件は、何度も出てくる型だった</a><span class="meta">qiita · 2026-12-30</span></li>
-        <li><a href="https://zenn.dev/go_0827/articles/24f7a4920317c8" rel="noopener noreferrer">Obsidianを複数のAIの記憶にする：知識の保管の記録（2026年12月）</a><span class="meta">zenn · 2026-12-30</span></li>
-        <li><a href="https://zenn.dev/yamk/articles/ai-coding-2026-retrospective" rel="noopener noreferrer">2026年の個人的なAIコーディング環境の振り返り</a><span class="meta">zenn · 2026-12-30</span></li>
-        <li><a href="https://zenn.dev/acntechjp/articles/bea23aa9910af9" rel="noopener noreferrer">【2026年振り返り】Zenn記事33本でたどる、AIとの付き合い方の変化</a><span class="meta">zenn · 2026-12-30</span></li>
-        <li><a href="https://qiita.com/TomoOkuyama/items/ed27f6241850177e0f72" rel="noopener noreferrer">【Claude Code × MCP】日本語で 2 回頼んだら、CSV 取り込みと権限付き API が 12 分半・4.6 ドルでできた</a><span class="meta">qiita · 2026-12-29</span></li>
+        <li><a href="https://qiita.com/bestai/items/8d49a8da5bdb0fd70b26" rel="noopener noreferrer">ChatGPTとClaudeを同じosFoundryプロジェクトにつなぐときの確認ポイントまとめ</a><span class="meta">qiita · 2026-12-29</span></li>
         <li><a href="https://qiita.com/TomoOkuyama/items/1530b46db6a4a2e193dc" rel="noopener noreferrer">【情シス・ツールを作る人向け】AI で作った「野良ツール」で、半年後に困る 6 つのことと、データの通り道を 1 本にする考え方</a><span class="meta">qiita · 2026-12-29</span></li>
         <li><a href="https://qiita.com/hiro_00_work/items/3fab2734337b93ce2235" rel="noopener noreferrer">日程調整をClaude Codeで型化する｜候補3つに絞る提案メールの作り方</a><span class="meta">qiita · 2026-12-29</span></li>
         <li><a href="https://qiita.com/TOSHIMITSU_MIYACHI/items/ddeb4dd34a253006ce60" rel="noopener noreferrer">Claude Codeを会社に導入すると真っ先に変わる業務5選。1つ目の「会話の録音」を、書き起こしの有無で営業資料を作り比べて確かめる</a><span class="meta">qiita · 2026-12-29</span></li>
-        <li><a href="https://qiita.com/ku-satou/items/4703c989ffdfb73c115d" rel="noopener noreferrer">Claude認定のProfessional 2つに受かった後、FoundationsのCCAR-Fに714点で落ちた話</a><span class="meta">qiita · 2026-12-29</span></li>
-        <li><a href="https://qiita.com/ikageso17g/items/c9975a589304d9fc7c8a" rel="noopener noreferrer">AI時代のゆく年くる年〜 音声入力と Claude Code、Notion で今年の振り返りをやってみた</a><span class="meta">qiita · 2026-12-29</span></li>
-        <li><a href="https://zenn.dev/tenkei/articles/f38419c42e18ab" rel="noopener noreferrer">AI前提の開発が辛すぎるので、生き残るために色々と工夫した2026年</a><span class="meta">zenn · 2026-12-29</span></li>
+        <li><a href="https://zenn.dev/nobuhiko/articles/dependabot-cleanup-prompt" rel="noopener noreferrer">たまった Dependabot の PR を、AI に全部動かして片付けさせるプロンプト</a><span class="meta">zenn · 2026-12-29</span></li>
+        <li><a href="https://qiita.com/Pulsar-K/items/df396ffd142e12f7d53c" rel="noopener noreferrer">【2027年2月強制適用】Google Workspaceの外部AIエージェント新規約（公式MCP/gwscli必須化・無料5,000回枠・Scaled課金の罠）とAI Studio無料デプロイ戦略を完全解剖</a><span class="meta">qiita · 2026-12-29</span></li>
+        <li><a href="https://qiita.com/bestai/items/9dbecf3adec1813c7203" rel="noopener noreferrer">Claude CodeとosFoundryのMCP接続で、ツールもデータも出ないときの確認ポイントまとめ</a><span class="meta">qiita · 2026-12-28</span></li>
+        <li><a href="https://qiita.com/devoctane/items/111780c47117377f0e39" rel="noopener noreferrer">freeeの帳簿をClaude Codeに5問で点検させた。「毎月あるはずの抜け」を聞いても、家事按分の抜けは出てこなかった</a><span class="meta">qiita · 2026-12-28</span></li>
         <li><a href="https://qiita.com/hiro_00_work/items/8db62f30ab38f4460594" rel="noopener noreferrer">Claude Codeでメール返信の下書き｜丁寧版と簡潔版を同時に出す依頼文3つ</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://qiita.com/xiaoy/items/134ec5fb9ff96f654872" rel="noopener noreferrer">「新人に1時間教えるより、AIエージェントを1時間育てた方がコスパが良い」：Claude Code時代のエンジニアの質的断絶</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://zenn.dev/cvl/articles/claude-certified-architect-passed" rel="noopener noreferrer">Claude 認定アーキテクト（CCAR-F）に合格しました ― Claude Code で作った学習環境と7日間の勉強法</a><span class="meta">zenn · 2026-12-28</span></li>
+        <li><a href="https://zenn.dev/bbt/articles/699fc8942e6f68" rel="noopener noreferrer">osFoundryの59個のMCPツールのうち、Claude Codeが読み取りスコープだけで呼べるのはどれなのか</a><span class="meta">zenn · 2026-12-28</span></li>
+        <li><a href="https://zenn.dev/terass_dev/articles/d5d3426c43628d" rel="noopener noreferrer">AI でバイブコーディングするために、DevOps Center の代わりにスクラッチ組織を試してやめた話</a><span class="meta">zenn · 2026-12-28</span></li>
+        <li><a href="https://zenn.dev/connectonion/articles/3e2485dd3aa32a" rel="noopener noreferrer">Meta Muse を WeChat・Feishu・Gmail・Google Drive につなぐ（CLI 優先）</a><span class="meta">zenn · 2026-12-28</span></li>
+        <li><a href="https://zenn.dev/addness/articles/6f3f16505dcd33" rel="noopener noreferrer">Claude CodeにAddnessのMCPをつなぎ、読み取りだけ確認なしで使い始める</a><span class="meta">zenn · 2026-12-28</span></li>
+        <li><a href="https://zenn.dev/masayan1126/articles/claude-duet-chores-claude-code-roles" rel="noopener noreferrer">Claude Duetを使ってみた。雑務はDuet、込み入った作業はClaude Codeに分けるで</a><span class="meta">zenn · 2026-12-28</span></li>
       </ul>
     </details>
   </section>
   <section id="theme-8">
-    <h2>その他 <span class="count">14 件</span></h2>
-    <p>上のテーマに入らない話題です（生活情報の比較、データ分析、個別の連載など）。</p>
+    <h2>振り返り・働き方・学び <span class="count">12 件</span></h2>
+    <p>年末らしい振り返りと、AI を前提にした働き方の記事です。読んだ3件では、指示の型、役割の分け方、人が確認する範囲が述べられています。</p>
+    <h3>代表記事</h3>
+    <article>
+      <h4><a href="https://qiita.com/kai_kou/items/d419df026c4136c330a6" rel="noopener noreferrer">2026年の振り返り。AIへの指示3,344件の4件に1件は、何度も出てくる型だった</a></h4>
+      <p>筆者は2026年3月から12月24日までの指示3,344件を分類し、870件（26.0%）が繰り返し現れる5つの型に当たったと述べている。報告への聞き直しを減らすため、報告の先頭に4行の要約を置くようにした。1人分の記録で、対策の効果はまだ測っていないと明記している。</p>
+    </article>
+    <article>
+      <h4><a href="https://zenn.dev/tenkei/articles/f38419c42e18ab" rel="noopener noreferrer">AI前提の開発が辛すぎるので、生き残るために色々と工夫した2026年</a></h4>
+      <p>筆者は、AI の出力量に追いつくため2026年に進め方を何度も変えたと述べている。セッションは役割ごとに短く使い捨て、設計から検証までの5つを Skill にした。今はコードをほとんど読まず、設計と検証に時間を使い、AI 同士に相互レビューさせているという。</p>
+    </article>
+    <article>
+      <h4><a href="https://zenn.dev/yamk/articles/ai-coding-2026-retrospective" rel="noopener noreferrer">2026年の個人的なAIコーディング環境の振り返り</a></h4>
+      <p>筆者は2026年の AI コーディング環境を月ごとに振り返り、3月下旬から実装を Claude Code、レビューを Codex に分ける形に移ったと述べている。自作ツールや厚くしすぎたレビューは運用が重くなった。12月中旬からは条件が揃った変更の merge も AI に任せるが、削除、課金、公開、データ移行、セキュリティに関わる変更は人が許可するという。</p>
+    </article>
     <details>
-      <summary>記事一覧（14 件）</summary>
+      <summary>記事一覧（12 件）</summary>
+      <ul>
+        <li><a href="https://qiita.com/minorun365/items/3086a0256dd118caade6" rel="noopener noreferrer">【年末総括】AIエージェント創成期をふりかえろう！ 2023〜2026年のハイライトまとめ</a><span class="meta">qiita · 2026-12-30</span></li>
+        <li><a href="https://qiita.com/kai_kou/items/d419df026c4136c330a6" rel="noopener noreferrer">2026年の振り返り。AIへの指示3,344件の4件に1件は、何度も出てくる型だった</a><span class="meta">qiita · 2026-12-30</span></li>
+        <li><a href="https://zenn.dev/yamk/articles/ai-coding-2026-retrospective" rel="noopener noreferrer">2026年の個人的なAIコーディング環境の振り返り</a><span class="meta">zenn · 2026-12-30</span></li>
+        <li><a href="https://zenn.dev/acntechjp/articles/bea23aa9910af9" rel="noopener noreferrer">【2026年振り返り】Zenn記事33本でたどる、AIとの付き合い方の変化</a><span class="meta">zenn · 2026-12-30</span></li>
+        <li><a href="https://qiita.com/tgr_oi/items/0a974428b6803eaaa395" rel="noopener noreferrer">永遠にAIエージェントと対話し続けるドMの皆さんへ。その伝書鳩、いつまでやるんですか？</a><span class="meta">qiita · 2026-12-29</span></li>
+        <li><a href="https://qiita.com/ku-satou/items/4703c989ffdfb73c115d" rel="noopener noreferrer">Claude認定のProfessional 2つに受かった後、FoundationsのCCAR-Fに714点で落ちた話</a><span class="meta">qiita · 2026-12-29</span></li>
+        <li><a href="https://qiita.com/ikageso17g/items/c9975a589304d9fc7c8a" rel="noopener noreferrer">AI時代のゆく年くる年〜 音声入力と Claude Code、Notion で今年の振り返りをやってみた</a><span class="meta">qiita · 2026-12-29</span></li>
+        <li><a href="https://zenn.dev/a2cdefg/articles/ui-inconvenience-2026" rel="noopener noreferrer">UI素人は名前のない不便を量産してしまう</a><span class="meta">zenn · 2026-12-29</span></li>
+        <li><a href="https://zenn.dev/tenkei/articles/f38419c42e18ab" rel="noopener noreferrer">AI前提の開発が辛すぎるので、生き残るために色々と工夫した2026年</a><span class="meta">zenn · 2026-12-29</span></li>
+        <li><a href="https://qiita.com/xiaoy/items/134ec5fb9ff96f654872" rel="noopener noreferrer">「新人に1時間教えるより、AIエージェントを1時間育てた方がコスパが良い」：Claude Code時代のエンジニアの質的断絶</a><span class="meta">qiita · 2026-12-28</span></li>
+        <li><a href="https://qiita.com/hikaruright/items/cb761c9c4faaa1577262" rel="noopener noreferrer">きつい言葉は、ギャルを通すとちょうどいい 〜AIによる優しい世界〜</a><span class="meta">qiita · 2026-12-28</span></li>
+        <li><a href="https://zenn.dev/cvl/articles/claude-certified-architect-passed" rel="noopener noreferrer">Claude 認定アーキテクト（CCAR-F）に合格しました ― Claude Code で作った学習環境と7日間の勉強法</a><span class="meta">zenn · 2026-12-28</span></li>
+      </ul>
+    </details>
+  </section>
+  <section id="theme-9">
+    <h2>その他 <span class="count">21 件</span></h2>
+    <p></p>
+    <details>
+      <summary>記事一覧（21 件）</summary>
       <ul>
         <li><a href="https://zenn.dev/codecraft/articles/yearly-variance-cluster-bootstrap" rel="noopener noreferrer">同じ戦略が+14.2%の年と-4.4%の年に分かれた。引き直すと、偶然でも出る大きさだった</a><span class="meta">zenn · 2026-12-30</span></li>
+        <li><a href="https://zenn.dev/dosquats/articles/pglite-test-supabase-migrations" rel="noopener noreferrer">Docker なしで Supabase のマイグレーションをテストする。PGlite で39本の SQL と298項目を1分で確かめる</a><span class="meta">zenn · 2026-12-30</span></li>
+        <li><a href="https://zenn.dev/ai_hacchu/articles/map-overlay-country-size-rotate-on-sphere" rel="noopener noreferrer">国の大きさ比較の地図、経度だけずらすと日本に重ならなかった</a><span class="meta">zenn · 2026-12-30</span></li>
         <li><a href="https://zenn.dev/sk8jp/articles/c3326d5ce53790" rel="noopener noreferrer">一回りした後、崩れたことに気づくために：FSBP の点検を続ける 2 つの道具</a><span class="meta">zenn · 2026-12-30</span></li>
         <li><a href="https://qiita.com/hakarugamo/items/09bc88c778804f1c2c4a" rel="noopener noreferrer">ECのAPIで取った価格の履歴を保存してよいか。規約を読んで作り直した話</a><span class="meta">qiita · 2026-12-29</span></li>
-        <li><a href="https://qiita.com/yasuharusmooth/items/17e72763127cc287f515" rel="noopener noreferrer">自律学習するAIパートナー「アティ」を作る #3 ― なぜローカルLLMからClaude Codeへ切り替えたのか</a><span class="meta">qiita · 2026-12-29</span></li>
+        <li><a href="https://qiita.com/Hideki_Tamae/items/4414cdb86e95da66cc6b" rel="noopener noreferrer">2。Anthropicが12月14日にClaudeのホーム画面ウィジェット機能をベータ公開した日、自分に積まれていたウィジェット専用スキルの数を数えたら、この数字だった</a><span class="meta">qiita · 2026-12-29</span></li>
+        <li><a href="https://qiita.com/NSamurai/items/b218d2fb125722c3deff" rel="noopener noreferrer">Claude Codeのコマンドが何も出さずに120秒止まるときは、同じ命令に「&lt;&lt;」が入っていないか見る</a><span class="meta">qiita · 2026-12-29</span></li>
+        <li><a href="https://qiita.com/fujiken818/items/ceb8f4f15ae60169a4b5" rel="noopener noreferrer">git pull --autostash で消えるのは編集ではなくステージだった。他人の未コミット変更9状態を19手順で測ったら、戻せたのは手で stash した場合だけだった</a><span class="meta">qiita · 2026-12-29</span></li>
+        <li><a href="https://qiita.com/arairuca/items/ef7974c2f4c88ced8217" rel="noopener noreferrer">電線のたるみの公式と厳密解（カテナリー曲線）の誤差について</a><span class="meta">qiita · 2026-12-29</span></li>
+        <li><a href="https://zenn.dev/ai_jikatsu_log/articles/windows-ai-cp932-shell-traps" rel="noopener noreferrer">WindowsでAIに作業させて踏んだ文字コードとシェルの罠を、CP932で8つ再現した</a><span class="meta">zenn · 2026-12-29</span></li>
         <li><a href="https://qiita.com/ennagara128/items/46bb3c310d87656d183b" rel="noopener noreferrer">AIでチラシを比較、今日の最安は？1,544件の価格データから学ぶ日付の見方｜本日のQiitaトレンド 26.12.28｜12/28のQiitaトレンド20本をポッドキャストで</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://qiita.com/opuntia/items/59745387826b32bd5488" rel="noopener noreferrer">Muse AIにフロンティアAIの知識蒸留を行なう試み</a><span class="meta">qiita · 2026-12-28</span></li>
+        <li><a href="https://qiita.com/Go1c/items/ca5e1c4ef789344e2eef" rel="noopener noreferrer">世界20ゲームプラットフォーム審査・税務・55件リジェクト実測を4言語公開Wiki＋MITスキル化</a><span class="meta">qiita · 2026-12-28</span></li>
+        <li><a href="https://qiita.com/kaz-utashiro/items/470de62d8038bd0db869" rel="noopener noreferrer">gomi-cal #20: 「小町」と「田町」をつなげて、AI が存在しない町を作っていた (柏崎市・佐渡市)</a><span class="meta">qiita · 2026-12-28</span></li>
         <li><a href="https://qiita.com/kaz-utashiro/items/187555a0e9ce9020ea9e" rel="noopener noreferrer">gomi-cal #21: ごみカレンダーの優等生。惜しい、テキスト版に去年の分が残っていた (前橋市)</a><span class="meta">qiita · 2026-12-28</span></li>
         <li><a href="https://qiita.com/kaz-utashiro/items/5c0e4bbb4f30c09f8929" rel="noopener noreferrer">gomi-cal #22: ごみの日の境目は「ガスト～すき家の間」。住所だけでは引けない愛媛の 3 市町</a><span class="meta">qiita · 2026-12-28</span></li>
         <li><a href="https://qiita.com/kaz-utashiro/items/345c9ae56254109057c7" rel="noopener noreferrer">gomi-cal #23: 元日で休みになる「第1金曜」のごみの日。代わりは、仙台では 29 日、諏訪では 8 日</a><span class="meta">qiita · 2026-12-28</span></li>
         <li><a href="https://qiita.com/Hideki_Tamae/items/c331c849d44c2baadd9a" rel="noopener noreferrer">6/10。新しい記事ネタを探して直近のAI業界ニュースを10件調べたら、この数字はすでに自分の過去記事と重なっていた本数だった</a><span class="meta">qiita · 2026-12-28</span></li>
         <li><a href="https://qiita.com/maskot1977/items/8eb7bb006237b183dbff" rel="noopener noreferrer">社会保険料という「見えない増税」：手取りが増えない30年の構造と可視性バイアス : システム設計視点の行動経済学 (75)</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://qiita.com/hikaruright/items/cb761c9c4faaa1577262" rel="noopener noreferrer">きつい言葉は、ギャルを通すとちょうどいい 〜AIによる優しい世界〜</a><span class="meta">qiita · 2026-12-28</span></li>
-        <li><a href="https://zenn.dev/terass_dev/articles/d5d3426c43628d" rel="noopener noreferrer">AI でバイブコーディングするために、DevOps Center の代わりにスクラッチ組織を試してやめた話</a><span class="meta">zenn · 2026-12-28</span></li>
         <li><a href="https://zenn.dev/laiken/articles/20261228-tech-watch" rel="noopener noreferrer">Tech Watch 2026-12-28: 検証できるエージェントの仕事</a><span class="meta">zenn · 2026-12-28</span></li>
+        <li><a href="https://zenn.dev/ai_banto_note/articles/bc7180b6db37fa" rel="noopener noreferrer">エラーの文を信じて直すと遠回りする 5 つの場面（Windows × AI エージェント）</a><span class="meta">zenn · 2026-12-28</span></li>
+        <li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358" rel="noopener noreferrer">v2.1.358</a><span class="meta">github_releases · 2026-12-24</span></li>
       </ul>
     </details>
   </section>
