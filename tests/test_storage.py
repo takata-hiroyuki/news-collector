@@ -4,6 +4,7 @@ from news_collector.models import Item
 from news_collector.storage import (
     average_title_length,
     count_articles,
+    count_by_source,
     count_items,
     list_items,
     save_items,
@@ -124,3 +125,13 @@ def test_list_items_mixed_timezones_sorted_by_actual_time(tmp_path):
 
 def test_list_items_empty_db(tmp_path):
     assert list_items(tmp_path / "news.db") == []
+
+
+def test_count_by_source_returns_counts_per_source(tmp_path):
+    db = tmp_path / "news.db"
+    _seed(db)
+    assert count_by_source(db) == {"qiita": 1, "zenn": 2}
+
+
+def test_count_by_source_empty_db(tmp_path):
+    assert count_by_source(tmp_path / "news.db") == {}
