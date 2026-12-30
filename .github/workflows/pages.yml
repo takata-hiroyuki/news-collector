@@ -26,11 +26,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # 日付名の週報 HTML だけを公開する（雛形や他のファイルは含めない）
+      # 一覧ページと日付名の週報 HTML だけを公開する（雛形や他のファイルは含めない）
       - name: Collect weekly reports
         run: |
           mkdir -p _site/weekly
-          cp weekly/20??-??-??.html _site/weekly/
+          cp weekly/index.html weekly/20??-??-??.html _site/weekly/
 
       - uses: actions/configure-pages@v6
 
