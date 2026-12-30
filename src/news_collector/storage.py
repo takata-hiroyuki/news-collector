@@ -72,6 +72,15 @@ def count_items(db_path: str | Path, source: str | None = None) -> int:
     return count
 
 
+def count_by_source(db_path: str | Path) -> dict[str, int]:
+    """出どころごとの保存件数を返す。記事のない出どころは含まない。"""
+    Path(db_path).parent.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(db_path)) as conn, conn:
+        conn.execute(SCHEMA)
+        rows = conn.execute("SELECT source, COUNT(*) FROM items GROUP BY source ORDER BY source").fetchall()
+    return dict(rows)
+
+
 def list_items(db_path: str | Path, source: str | None = None, limit: int = 10) -> list[Item]:
     """保存済み記事を新しい順に最大 limit 件返す。source を指定するとその出どころだけ。"""
     Path(db_path).parent.mkdir(parents=True, exist_ok=True)

@@ -1,6 +1,8 @@
 import importlib
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 import admin
 from news_collector.models import Item
 from news_collector.storage import save_items
@@ -11,40 +13,99 @@ def _seed(db):
     save_items(db, [Item("qiita", "qiita記事", "https://example.com/q", None)])
 
 
-def test_build_report_shows_count_and_ten_items(tmp_path):
+def test_source_counts_lists_every_site(tmp_path):
     db = tmp_path / "news.db"
     _seed(db)
-    out = admin.build_report(str(db), None)
-    assert "13 件" in out
-    assert out.count("https://example.com/") == 10
+    save_items(db, [Item("other", "別サイト", "https://example.com/o", None)])
+    assert admin.source_counts(str(db)) == [("zenn", 12), ("qiita", 1), ("github_releases", 0), ("other", 1)]
 
 
-def test_build_report_source_switch(tmp_path):
+def test_article_rows_columns_and_limit(tmp_path):
     db = tmp_path / "news.db"
     _seed(db)
-    out = admin.build_report(str(db), "qiita")
-    assert "qiita: 1 件" in out
-    assert "qiita記事" in out
-    assert "日付なし" in out
-    assert "zenn記事" not in out
+    rows = admin.article_rows(str(db), None)
+    assert len(rows) == 10
+    assert all(url.startswith("https://example.com/") for _, _, _, url in rows)
 
 
-def test_build_report_empty_source(tmp_path):
+def test_article_rows_filtered_by_source(tmp_path):
     db = tmp_path / "news.db"
     _seed(db)
-    assert "0 件" in admin.build_report(str(db), "none")
+    assert admin.article_rows(str(db), "qiita") == [("日付なし", "qiita記事", "qiita", "https://example.com/q")]
+    assert admin.article_rows(str(db), "none") == []
 
 
-def test_admin_shows_report_in_window(tmp_path, capsys):
+@pytest.mark.parametrize(
+    ("published_at", "expected"),
+    [
+        ("2026-12-29T23:00:00+09:00", "2026-12-29"),
+        ("2026-12-29T15:00:00Z", "2026-12-30"),  # 日本時間に直す
+        ("2026-12-29", "2026-12-29"),
+        (None, "日付なし"),
+        ("不明な形式", "不明な形式"),
+    ],
+)
+def test_format_date(published_at, expected):
+    assert admin.format_date(published_at) == expected
+
+
+def test_admin_opens_window_with_source(tmp_path, capsys):
     db = tmp_path / "news.db"
     _seed(db)
     with patch("admin.show_window") as show:
         assert admin.main(["--db", str(db), "--source", "qiita"]) == 0
-    show.assert_called_once()
-    title, text = show.call_args.args
-    assert "qiita: 1 件" in text
-    assert "qiita記事" in text
+    show.assert_called_once_with("news-collector 管理画面", str(db), "qiita")
     assert capsys.readouterr().out == ""  # ログ（標準出力）には出さない
+
+
+def _open_window(db, source=None):
+    """偽の tkinter で show_window を呼び、部品の mock を返す。"""
+    fake_tk = MagicMock()
+    counts_tree, list_tree = MagicMock(), MagicMock()
+    fake_tk.ttk.Treeview.side_effect = [counts_tree, list_tree]
+    with patch.dict("sys.modules", {"tkinter": fake_tk}):
+        admin.show_window("題名", str(db), source)
+    return fake_tk, counts_tree, list_tree
+
+
+def _inserted(tree):
+    return [c.kwargs["values"] for c in tree.insert.call_args_list]
+
+
+def test_show_window_has_two_boxes_and_tables(tmp_path):
+    db = tmp_path / "news.db"
+    _seed(db)
+    fake_tk, counts_tree, list_tree = _open_window(db)
+    assert [c.kwargs["text"] for c in fake_tk.ttk.LabelFrame.call_args_list] == [
+        "サイトごとの件数（合計 13 件）",
+        "記事一覧",
+    ]
+    assert fake_tk.ttk.Treeview.call_args_list[1].kwargs["columns"] == ("日付", "タイトル", "出どころ", "URL")
+    assert _inserted(counts_tree) == [("zenn", 12), ("qiita", 1), ("github_releases", 0)]
+    assert _inserted(list_tree) == admin.article_rows(str(db), None)
+    combo = fake_tk.ttk.Combobox
+    assert combo.call_args.kwargs["values"] == ["全て", "zenn", "qiita", "github_releases"]
+    combo.return_value.set.assert_called_once_with("全て")
+    fake_tk.Tk.return_value.mainloop.assert_called_once()
+
+
+@pytest.mark.parametrize(("selected", "source"), [("qiita", "qiita"), ("全て", None)])
+def test_show_window_pulldown_filters_list(tmp_path, selected, source):
+    db = tmp_path / "news.db"
+    _seed(db)
+    fake_tk, _, list_tree = _open_window(db, "zenn")
+    combo = fake_tk.ttk.Combobox.return_value
+    combo.set.assert_called_once_with("zenn")
+    assert _inserted(list_tree) == admin.article_rows(str(db), "zenn")
+
+    event, on_select = combo.bind.call_args.args
+    assert event == "<<ComboboxSelected>>"
+    list_tree.reset_mock()
+    list_tree.get_children.return_value = ("row1", "row2")
+    combo.get.return_value = selected
+    on_select(None)
+    list_tree.delete.assert_called_once_with("row1", "row2")
+    assert _inserted(list_tree) == admin.article_rows(str(db), source)
 
 
 def test_admin_missing_db_exits_2(tmp_path, capsys):
@@ -75,13 +136,3 @@ def test_admin_without_tkinter_exits_2(tmp_path, capsys):
         importlib.reload(admin)  # モジュールの読み込み自体は成功する
         assert admin.main(["--db", str(db)]) == 2
     assert "ウィンドウを開けません" in capsys.readouterr().err
-
-
-def test_show_window_uses_tkinter():
-    fake_tk = MagicMock()
-    with patch.dict("sys.modules", {"tkinter": fake_tk}):
-        admin.show_window("題名", "本文")
-    root = fake_tk.Tk.return_value
-    root.title.assert_called_once_with("題名")
-    fake_tk.Text.return_value.insert.assert_called_once_with("1.0", "本文")
-    root.mainloop.assert_called_once()
