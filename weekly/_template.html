@@ -1,0 +1,92 @@
+<!doctype html>
+<!--
+  週報の雛形。weekly/YYYY-MM-DD.md の構成に対応する。
+  - {{NAME}} は値に置き換える（文字は HTML エスケープする。リンク先は http/https のみ）。
+  - BEGIN x 〜 END x は x の件数だけくり返す。0件なら丸ごと消す。
+    toc / point / theme（中に featured と item）/ featured_section
+  - 置き換え後は BEGIN・END のコメントと、この説明を残さない。
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>週報 {{DATE}}</title>
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --text:#1f2328; --muted:#656d76; --line:#e2e0da; --accent:#b4532a; --soft:#f8ece5; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16181b; --card:#1f2226; --text:#e6e6e3; --muted:#9aa1a9; --line:#33373d; --accent:#e8905f; --soft:#2c231e; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.75 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; overflow-wrap:anywhere; }
+  main { max-width:860px; margin:0 auto; padding:32px 20px 64px; }
+  a { color:inherit; text-decoration-color:var(--accent); text-underline-offset:3px; }
+  a:hover { color:var(--accent); }
+  h1 { margin:0; font-size:2rem; line-height:1.3; }
+  .period { margin:4px 0 24px; color:var(--muted); }
+  h2 { margin:48px 0 8px; padding-bottom:8px; border-bottom:2px solid var(--accent); font-size:1.35rem; line-height:1.5; }
+  h3 { margin:24px 0 10px; font-size:.95rem; color:var(--muted); }
+  h4 { margin:0 0 6px; font-size:1.02rem; line-height:1.6; }
+  .count { font-size:.85rem; font-weight:400; color:var(--muted); white-space:nowrap; }
+  .points { background:var(--soft); border-left:4px solid var(--accent); border-radius:8px; padding:16px 20px; }
+  .points h2 { margin:0 0 8px; border:0; padding:0; font-size:1.1rem; }
+  .points ul { margin:0; padding-left:1.2em; }
+  nav { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+  nav a { background:var(--card); border:1px solid var(--line); border-radius:999px; padding:4px 14px; font-size:.85rem; text-decoration:none; }
+  article { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:12px; }
+  article p { margin:0; font-size:.94rem; }
+  details { margin-top:14px; }
+  summary { cursor:pointer; color:var(--accent); font-weight:600; }
+  details ul { list-style:none; margin:10px 0 0; padding:0; }
+  details li { padding:8px 0; border-bottom:1px solid var(--line); font-size:.92rem; }
+  .meta { display:block; color:var(--muted); font-size:.78rem; }
+  @media print { nav { display:none; } article { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>週報 {{DATE}}</h1>
+    <p class="period">対象期間: {{FROM}} 〜 {{TO}} / 全 {{TOTAL}} 件</p>
+  </header>
+
+  <section class="points">
+    <h2>今週の要点</h2>
+    <ul>
+<!-- BEGIN point -->
+      <li>{{POINT}}</li>
+<!-- END point -->
+    </ul>
+  </section>
+
+  <nav aria-label="テーマ">
+<!-- BEGIN toc -->
+    <a href="#theme-{{NO}}">{{THEME}}（{{COUNT}}）</a>
+<!-- END toc -->
+  </nav>
+
+<!-- BEGIN theme -->
+  <section id="theme-{{NO}}">
+    <h2>{{THEME}} <span class="count">{{COUNT}} 件</span></h2>
+    <p>{{SUMMARY}}</p>
+<!-- BEGIN featured_section -->
+    <h3>代表記事</h3>
+<!-- BEGIN featured -->
+    <article>
+      <h4><a href="{{URL}}" rel="noopener noreferrer">{{TITLE}}</a></h4>
+      <p>{{TEXT}}</p>
+    </article>
+<!-- END featured -->
+<!-- END featured_section -->
+    <details>
+      <summary>記事一覧（{{COUNT}} 件）</summary>
+      <ul>
+<!-- BEGIN item -->
+        <li><a href="{{URL}}" rel="noopener noreferrer">{{TITLE}}</a><span class="meta">{{SOURCE}} · {{DAY}}</span></li>
+<!-- END item -->
+      </ul>
+    </details>
+  </section>
+<!-- END theme -->
+</main>
+</body>
+</html>
